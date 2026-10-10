@@ -1,2058 +1,542 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Keshav Raj — Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    :root {
-      --bg: #070508;
-      --surface: rgba(18,10,6,0.82);
-      --surface2: rgba(26,14,6,0.88);
-      --border: rgba(251,146,60,0.18);
-      --border2: rgba(251,191,36,0.14);
-      --indigo: #f97316;   /* amber  — primary   */
-      --cyan:   #fbbf24;   /* gold   — secondary */
-      --purple: #fb923c;   /* coral  — tertiary  */
-      --pink:   #ef4444;   /* ember  — accent    */
-      --green:  #a3e635;   /* lime   — success   */
-      --text:   #fef7ed;
-      --muted:  #9c8272;
-      --card-glow: 0 0 40px rgba(249,115,22,0.07), 0 8px 32px rgba(0,0,0,0.55);
-      --card-glow-hover: 0 0 64px rgba(249,115,22,0.22), 0 8px 40px rgba(0,0,0,0.65);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* ── SCROLLBAR ── */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 3px; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 16px 40px;
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(5, 10, 26, 0.8);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      transition: all 0.3s;
-    }
-    .nav-logo {
-      font-size: 1.1rem; font-weight: 800; letter-spacing: -0.5px;
-      background: linear-gradient(135deg, var(--indigo), var(--cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.85rem;
-      font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
-      height: 1px; background: var(--indigo); transform: scaleX(0);
-      transition: transform 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    /* ── HERO ── */
-    #hero {
-      position: relative; height: 100vh; width: 100%;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-    }
-    #bg-canvas {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; display: block;
-    }
-    .hero-content {
-      position: relative; z-index: 1; text-align: center;
-      padding: 0 20px;
-      opacity: 0;
-      transform: translateY(24px);
-    }
-
-    /* ── LOADING SCREEN ── */
-    .loading-screen {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 22px;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    .loading-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .loading-profile-container {
-      position: relative;
-      width: 150px;
-      height: 150px;
-      margin-bottom: 8px;
-    }
-    .loading-ring {
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
-      border: 4px solid transparent;
-      border-top-color: var(--indigo);
-      border-right-color: var(--cyan);
-      border-bottom-color: var(--purple);
-      animation: loading-spin 1.2s linear infinite;
-    }
-    .loading-ring-2 {
-      position: absolute;
-      inset: -22px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: rgba(99,102,241,0.3);
-      border-left-color: rgba(6,182,212,0.3);
-      animation: loading-spin 2s linear infinite reverse;
-    }
-    @keyframes loading-spin { 100% { transform: rotate(360deg); } }
-    .loading-profile {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid rgba(99,102,241,0.15);
-      box-shadow:
-        0 0 50px rgba(99,102,241,0.5),
-        0 0 100px rgba(99,102,241,0.15),
-        inset 0 0 20px rgba(99,102,241,0.1);
-      animation: loading-pulse 2s ease-in-out infinite;
-      position: relative;
-      z-index: 1;
-    }
-    @keyframes loading-pulse {
-      0%,100% { box-shadow: 0 0 50px rgba(99,102,241,0.5), 0 0 100px rgba(99,102,241,0.15); }
-      50%  { box-shadow: 0 0 70px rgba(6,182,212,0.6),  0 0 120px rgba(6,182,212,0.2);  }
-    }
-    .loading-profile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-    .loading-name {
-      font-size: 2rem;
-      font-weight: 900;
-      letter-spacing: -1px;
-      background: linear-gradient(135deg, #fff 0%, var(--indigo) 50%, var(--cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: loading-fadein 0.6s ease both;
-    }
-    .loading-role {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      animation: loading-fadein 0.8s ease both;
-    }
-    @keyframes loading-fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .loading-bar {
-      width: 200px;
-      height: 3px;
-      background: rgba(99,102,241,0.15);
-      border-radius: 100px;
-      overflow: hidden;
-    }
-    .loading-progress {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--indigo), var(--cyan));
-      border-radius: 100px;
-      animation: loading-bar-fill 1.8s cubic-bezier(0.4,0,0.2,1) forwards;
-    }
-    @keyframes loading-bar-fill { 0% { width: 0%; } 60% { width: 75%; } 100% { width: 100%; } }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(99,102,241,0.1); border: 1px solid var(--border);
-      border-radius: 100px; padding: 6px 16px;
-      font-size: 0.78rem; color: var(--indigo); font-weight: 600;
-      margin-bottom: 24px; letter-spacing: 0.5px;
-    }
-    .hero-badge span { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.8);} }
-
-    /* ── HERO PROFILE PHOTO ── */
-    .hero-profile {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      position: relative;
-      margin: 0 auto 28px auto;
-      overflow: hidden;
-      border: 3px solid rgba(99,102,241,0.4);
-      box-shadow: 0 0 50px rgba(99,102,241,0.5);
-      transition: transform 0.07s ease-out;
-      will-change: transform;
-      transform-style: preserve-3d;
-      perspective: 800px;
-    }
-    .hero-profile::before {
-      content: '';
-      position: absolute;
-      inset: -60%;
-      background: conic-gradient(from 0deg, var(--indigo), var(--cyan), var(--purple), var(--pink), var(--indigo));
-      animation: spin-ring 3s linear infinite;
-      z-index: 0;
-    }
-    @keyframes spin-ring { to { transform: rotate(360deg); } }
-    .hero-profile::after {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      background: var(--bg);
-      border-radius: 50%;
-      z-index: 1;
-    }
-    .hero-profile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      position: relative;
-      z-index: 2;
-      border-radius: 50%;
-      display: block;
-    }
-
-    /* ── FLOATING AVATAR ── */
-    .floating-avatar {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(99,102,241,0.5);
-      box-shadow: 0 0 28px rgba(99,102,241,0.5), 0 4px 20px rgba(0,0,0,0.5);
-      z-index: 9999;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease, box-shadow 0.3s ease;
-      will-change: transform;
-      transform-style: preserve-3d;
-      perspective: 600px;
-    }
-    .floating-avatar.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .floating-avatar:hover {
-      box-shadow: 0 0 44px rgba(99,102,241,0.8), 0 6px 28px rgba(0,0,0,0.5);
-    }
-    .floating-avatar::before {
-      content: '';
-      position: absolute;
-      inset: -60%;
-      background: conic-gradient(from 0deg, var(--indigo), var(--cyan), var(--purple), var(--pink), var(--indigo));
-      animation: spin-ring 3s linear infinite;
-      z-index: 0;
-    }
-    .floating-avatar::after {
-      content: '';
-      position: absolute;
-      inset: 2px;
-      background: var(--bg);
-      border-radius: 50%;
-      z-index: 1;
-    }
-    .floating-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      position: relative;
-      z-index: 2;
-      border-radius: 50%;
-      display: block;
-    }
-    .floating-avatar-tip {
-      position: absolute;
-      right: 72px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(8,12,30,0.95);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      backdrop-filter: blur(12px);
-    }
-    .floating-avatar:hover .floating-avatar-tip { opacity: 1; }
-
-    .hero-name {
-      font-size: clamp(3rem, 8vw, 6rem);
-      font-weight: 900; line-height: 1;
-      letter-spacing: -2px;
-      background: linear-gradient(135deg, #fff 0%, var(--indigo) 50%, var(--cyan) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
-    }
-    .hero-typewriter {
-      font-size: clamp(1rem, 2.5vw, 1.4rem);
-      color: var(--muted); font-weight: 400; margin-bottom: 12px;
-      min-height: 2rem;
-    }
-    #typewriter-text { color: var(--cyan); font-weight: 600; }
-    .cursor { animation: blink 1s infinite; }
-    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
-
-    .hero-sub {
-      font-size: 1rem; color: var(--muted); max-width: 520px;
-      margin: 0 auto 36px; line-height: 1.7;
-    }
-    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
-      background: linear-gradient(135deg, var(--indigo), var(--purple));
-      color: #fff; border: none; cursor: pointer; text-decoration: none;
-      transition: all 0.3s; box-shadow: 0 0 30px rgba(99,102,241,0.3);
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(99,102,241,0.5); }
-    .btn-secondary {
-      padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
-      background: transparent; color: var(--text);
-      border: 1px solid var(--border); cursor: pointer; text-decoration: none;
-      transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-
-    .scroll-indicator {
-      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-      z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px;
-      color: var(--muted); font-size: 0.75rem; letter-spacing: 1px;
-      animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
-
-    /* ── SHARED SECTION STYLES ── */
-    section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
-    .section-label {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--cyan); margin-bottom: 12px;
-    }
-    .section-label::before { content:''; display:block; width:24px; height:1px; background:var(--cyan); }
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
-      letter-spacing: -1px; line-height: 1.1; margin-bottom: 48px;
-    }
-    .section-title span {
-      background: linear-gradient(135deg, var(--indigo), var(--cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .glass-card {
-      background: var(--surface); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 20px;
-      box-shadow: var(--card-glow); transition: all 0.3s;
-    }
-    .glass-card:hover { box-shadow: var(--card-glow-hover); border-color: rgba(99,102,241,0.35); }
-
-    /* ── ABOUT ── */
-    #about { padding-top: 120px; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .about-card {
-      padding: 40px; border-radius: 24px;
-      background: var(--surface); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); box-shadow: var(--card-glow);
-    }
-    .about-greeting { font-size: 0.85rem; color: var(--cyan); font-weight: 600; margin-bottom: 12px; letter-spacing: 1px; }
-    .about-text { color: #94a3b8; line-height: 1.8; font-size: 0.95rem; }
-    .about-text p { margin-bottom: 16px; }
-    .about-text strong { color: var(--text); }
-    .about-links { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-    .about-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--muted); font-size: 0.82rem; text-decoration: none;
-      padding: 6px 14px; border-radius: 100px;
-      border: 1px solid var(--border); transition: all 0.2s;
-    }
-    .about-link:hover { color: var(--cyan); border-color: var(--cyan); }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .stat-card {
-      padding: 28px 24px; border-radius: 20px;
-      background: var(--surface2); border: 1px solid var(--border);
-      text-align: center; transition: all 0.3s;
-    }
-    .stat-card:hover { border-color: var(--indigo); transform: translateY(-4px); box-shadow: 0 0 30px rgba(99,102,241,0.15); }
-    .stat-number {
-      font-size: 2.2rem; font-weight: 900; line-height: 1;
-      background: linear-gradient(135deg, var(--indigo), var(--cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; line-height: 1.4; }
-
-    /* ── EXPERIENCE ── */
-    #experience { max-width: 1200px; }
-    .exp-header-row {
-      display: flex; align-items: center; gap: 20px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 28px 32px; margin-bottom: 32px;
-    }
-    .exp-company-logo {
-      width: 56px; height: 56px; border-radius: 14px;
-      background: linear-gradient(135deg, #1f2937, #374151);
-      border: 1px solid var(--border); display: flex; align-items: center;
-      justify-content: center; font-weight: 800; font-size: 1rem; color: #60a5fa;
-      flex-shrink: 0; letter-spacing: -1px;
-    }
-    .exp-meta h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
-    .exp-meta p { color: var(--muted); font-size: 0.85rem; }
-    .exp-meta .exp-tags { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .tag {
-      padding: 3px 10px; border-radius: 100px; font-size: 0.72rem;
-      font-weight: 600; letter-spacing: 0.3px;
-    }
-    .tag-indigo { background: rgba(99,102,241,0.12); color: var(--indigo); border: 1px solid rgba(99,102,241,0.2); }
-    .tag-cyan { background: rgba(6,182,212,0.1); color: var(--cyan); border: 1px solid rgba(6,182,212,0.2); }
-    .tag-purple { background: rgba(168,85,247,0.1); color: var(--purple); border: 1px solid rgba(168,85,247,0.2); }
-    .tag-green { background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
-    .tag-pink { background: rgba(236,72,153,0.1); color: var(--pink); border: 1px solid rgba(236,72,153,0.2); }
-
-    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .work-card {
-      padding: 28px; border-radius: 18px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--card-glow); transition: all 0.3s; position: relative; overflow: hidden;
-    }
-    .work-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--indigo), var(--cyan));
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .work-card:hover::before { opacity: 1; }
-    .work-card:hover { transform: translateY(-4px); box-shadow: var(--card-glow-hover); border-color: rgba(99,102,241,0.3); }
-    .work-icon {
-      width: 44px; height: 44px; border-radius: 12px; margin-bottom: 16px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-    }
-    .work-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
-    .work-desc { font-size: 0.82rem; color: #64748b; line-height: 1.65; }
-    .work-metric {
-      margin-top: 12px; font-size: 0.78rem; font-weight: 700;
-      color: var(--cyan); display: flex; align-items: center; gap: 6px;
-    }
-
-    /* ── DEPTH (knowledge bullets) ── */
-    .depth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .depth-card {
-      padding: 24px 26px; border-radius: 18px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--card-glow); transition: all 0.3s;
-    }
-    .depth-card:hover { transform: translateY(-3px); box-shadow: var(--card-glow-hover); border-color: rgba(249,115,22,0.3); }
-    .depth-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .depth-head .depth-emoji { font-size: 1.2rem; }
-    .depth-head h3 { font-size: 0.95rem; font-weight: 700; }
-    .depth-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .depth-card li {
-      font-size: 0.82rem; color: #94a3b8; line-height: 1.6;
-      padding-left: 18px; position: relative;
-    }
-    .depth-card li::before {
-      content: '▸'; position: absolute; left: 0; color: var(--indigo); font-size: 0.8rem;
-    }
-    .depth-card li strong { color: var(--text); font-weight: 600; }
-    @media (max-width: 768px) {
-      .depth-grid { grid-template-columns: 1fr; gap: 14px; }
-      .depth-card { padding: 20px 18px; }
-    }
-
-    /* ── SKILLS ── */
-    .skills-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-    .skill-tab {
-      padding: 8px 18px; border-radius: 100px; font-size: 0.8rem; font-weight: 600;
-      border: 1px solid var(--border); background: transparent; color: var(--muted);
-      cursor: pointer; transition: all 0.2s;
-    }
-    .skill-tab.active, .skill-tab:hover {
-      background: rgba(99,102,241,0.15); border-color: var(--indigo); color: var(--indigo);
-    }
-    .skill-chips { display: flex; flex-wrap: wrap; gap: 10px; min-height: 120px; }
-    .skill-chip {
-      padding: 8px 16px; border-radius: 10px; font-size: 0.82rem; font-weight: 500;
-      background: var(--surface2); border: 1px solid var(--border); color: var(--text);
-      transition: all 0.25s; cursor: default;
-      animation: chipIn 0.3s ease both;
-    }
-    @keyframes chipIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
-    .skill-chip:hover { border-color: var(--indigo); color: var(--indigo); background: rgba(99,102,241,0.08); transform: translateY(-2px); }
-
-    /* ── PROJECTS ── */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
-    .flip-container { perspective: 1200px; height: 420px; }
-    .flip-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.4,0,0.2,1); cursor: pointer; }
-    .flip-container:hover .flip-card, .flip-container.flipped .flip-card { transform: rotateY(180deg); }
-    .flip-front, .flip-back {
-      position: absolute; width: 100%; height: 100%;
-      backface-visibility: hidden; border-radius: 20px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--card-glow); overflow: hidden;
-    }
-    .flip-back { transform: rotateY(180deg); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
-    .proj-header {
-      height: 120px; display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
-    }
-    .proj-header-icon { font-size: 2.5rem; z-index: 1; }
-    .proj-header::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 0%, var(--surface) 100%);
-    }
-    .proj-body { padding: 20px 24px; }
-    .proj-name { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-    .proj-short { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .flip-back-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
-    .flip-back-desc { font-size: 0.8rem; color: #94a3b8; line-height: 1.65; flex: 1; }
-    .flip-back-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--cyan); font-size: 0.8rem; font-weight: 600;
-      text-decoration: none; margin-top: 16px;
-      transition: gap 0.2s;
-    }
-    .flip-back-link:hover { gap: 10px; }
-    .proj-github-front {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 12px; font-size: 0.75rem; font-weight: 600;
-      color: var(--cyan); text-decoration: none;
-      background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.2);
-      border-radius: 6px; padding: 4px 10px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .proj-github-front:hover { background: rgba(6,182,212,0.16); border-color: rgba(6,182,212,0.4); }
-    .flip-hint { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 12px; }
-
-    /* ── EDUCATION & ACHIEVEMENTS ── */
-    .edu-ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-    .edu-cards { display: flex; flex-direction: column; gap: 12px; }
-    .edu-card {
-      padding: 20px 24px; border-radius: 16px;
-      background: var(--surface); border: 1px solid var(--border);
-      display: flex; gap: 16px; align-items: flex-start; transition: all 0.2s;
-    }
-    .edu-card:hover { border-color: var(--indigo); transform: translateX(4px); }
-    .edu-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
-    .edu-deg { font-size: 0.92rem; font-weight: 700; margin-bottom: 3px; }
-    .edu-school { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .edu-score { font-size: 0.78rem; color: var(--cyan); font-weight: 600; }
-    .ach-cards { display: flex; flex-direction: column; gap: 12px; }
-    .ach-card {
-      padding: 18px 22px; border-radius: 16px;
-      background: var(--surface); border: 1px solid var(--border);
-      display: flex; gap: 14px; align-items: center; transition: all 0.2s;
-    }
-    .ach-card:hover { border-color: var(--indigo); transform: translateX(4px); }
-    .ach-icon { font-size: 1.5rem; flex-shrink: 0; }
-    .ach-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; }
-    .ach-desc { font-size: 0.78rem; color: var(--muted); }
-    
-    .highlight-award {
-      position: relative;
-      border-color: rgba(168,85,247,0.6) !important;
-      background: rgba(168,85,247,0.08) !important;
-      animation: award-pulse 2.2s ease-in-out infinite alternate, award-levitate 3s ease-in-out infinite alternate;
-    }
-    .highlight-award::after {
-      content: ''; position: absolute; top: 0; left: -100px; width: 60px; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-      transform: skewX(-20deg);
-      animation: award-shine 4s infinite;
-      pointer-events: none;
-    }
-    @keyframes award-pulse {
-      0% { box-shadow: 0 0 10px rgba(168,85,247,0.1); }
-      100% { box-shadow: 0 0 30px rgba(168,85,247,0.4); border-color: rgba(168,85,247,0.8) !important; }
-    }
-    @keyframes award-levitate {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-4px); }
-    }
-    @keyframes award-shine {
-      0%, 60% { left: -100px; }
-      100% { left: 120%; }
-    }
-
-
-    /* ── CONTACT ── */
-    #contact { text-align: center; }
-    .contact-card {
-      max-width: 640px; margin: 0 auto; padding: 56px 48px; border-radius: 28px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: 0 0 80px rgba(99,102,241,0.1);
-    }
-    .contact-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 36px; }
-    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .contact-link {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 24px; border-radius: 14px;
-      border: 1px solid var(--border); background: var(--surface2);
-      color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 500;
-      transition: all 0.25s;
-    }
-    .contact-link:hover { border-color: var(--indigo); color: var(--indigo); transform: translateY(-3px); box-shadow: 0 0 30px rgba(99,102,241,0.15); }
-    .contact-link i { font-size: 1rem; }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center; padding: 32px; color: var(--muted);
-      font-size: 0.78rem; border-top: 1px solid var(--border);
-    }
-
-    /* ── FADE IN ── */
-    .fade-up { opacity: 0; transform: translateY(30px); }
-
-    /* ── RESPONSIVE ── */
-
-    /* Hamburger */
-    .nav-hamburger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; padding: 4px; background: none; border: none;
-    }
-    .nav-hamburger span {
-      display: block; width: 22px; height: 2px;
-      background: var(--text); border-radius: 2px; transition: all 0.3s;
-    }
-    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Mobile drawer */
-    .nav-drawer {
-      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(5,10,26,0.97); backdrop-filter: blur(20px);
-      z-index: 99; flex-direction: column; align-items: center; justify-content: center;
-      gap: 36px;
-    }
-    .nav-drawer.open { display: flex; }
-    .nav-drawer a {
-      font-size: 1.4rem; font-weight: 700; color: var(--text);
-      text-decoration: none; letter-spacing: -0.5px; transition: color 0.2s;
-    }
-    .nav-drawer a:hover { color: var(--cyan); }
-    .nav-drawer-close {
-      position: absolute; top: 20px; right: 24px;
-      background: none; border: none; color: var(--muted);
-      font-size: 1.6rem; cursor: pointer;
-    }
-
-    @media (max-width: 768px) {
-      nav { padding: 14px 20px; }
-      .nav-links { display: none; }
-      .nav-hamburger { display: flex; }
-
-      section { padding: 60px 20px; }
-      #hero { height: 100svh; }
-      #about { padding-top: 80px; }
-
-      /* About */
-      .about-grid { grid-template-columns: 1fr; gap: 24px; }
-      .about-card { padding: 28px 22px; }
-      .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-      .stat-card { padding: 20px 14px; }
-      .stat-number { font-size: 1.7rem; }
-
-      /* Experience */
-      .exp-header-row {
-        flex-wrap: wrap; gap: 14px; padding: 20px;
-      }
-      .exp-header-row > div:last-child { display: none; }
-      .work-grid { grid-template-columns: 1fr; gap: 14px; }
-      .work-card { padding: 22px 18px; }
-      .work-desc { font-size: 0.8rem; }
-
-      /* Skills */
-      .skills-tabs {
-        overflow-x: auto; flex-wrap: nowrap;
-        padding-bottom: 8px; gap: 8px;
-        /* hide scrollbar visually */
-        scrollbar-width: none;
-      }
-      .skills-tabs::-webkit-scrollbar { display: none; }
-      .skill-tab { white-space: nowrap; flex-shrink: 0; }
-
-      /* Projects */
-      .projects-grid { grid-template-columns: 1fr; }
-      .flip-container { height: auto; perspective: none; }
-      .flip-card {
-        transform-style: flat !important;
-        transition: none !important;
-      }
-      /* On mobile, disable hover-flip; show front by default, tap toggles */
-      .flip-container:hover .flip-card { transform: none; }
-      .flip-front, .flip-back {
-        position: relative; width: 100%; height: auto;
-        backface-visibility: visible; transform: none !important;
-      }
-      .flip-back {
-        display: none; border-radius: 0 0 20px 20px;
-        border-top: none; padding: 22px 20px;
-      }
-      .flip-container.tapped .flip-back { display: flex; }
-      .flip-front { border-radius: 20px; }
-      .flip-container.tapped .flip-front { border-radius: 20px 20px 0 0; }
-      .proj-body { padding: 16px 20px; }
-
-      /* Edu/Ach */
-      .edu-ach-grid { grid-template-columns: 1fr; gap: 24px; }
-
-      /* Contact */
-      .contact-card { padding: 36px 20px; }
-      .contact-links { flex-direction: column; align-items: stretch; }
-      .contact-link { justify-content: center; }
-
-      /* Hero */
-      .hero-sub { font-size: 0.9rem; padding: 0 8px; }
-      .hero-btns { flex-direction: column; align-items: center; gap: 12px; }
-      .btn-primary, .btn-secondary { width: 220px; justify-content: center; }
-
-      /* Section title */
-      .section-title { margin-bottom: 32px; }
-    }
-
-    @media (max-width: 420px) {
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stat-number { font-size: 1.5rem; }
-      .about-card { padding: 22px 16px; }
-      section { padding: 50px 16px; }
-      .exp-header-row { padding: 16px; }
-      .work-card { padding: 18px 14px; }
-      .contact-card { padding: 28px 16px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keshav Raj — Software Engineer</title>
+<meta name="description" content="Keshav Raj, Software Engineer at IBM watsonx Orchestrate. Real-time voice agents in Go, agent skills, the agent runtime, A2A, and small fast ML models.">
+<meta property="og:title" content="Keshav Raj — Software Engineer">
+<meta property="og:description" content="I build the systems underneath AI agents: real-time voice, agent skills, agent runtimes and agent-to-agent protocols.">
+<meta property="og:image" content="https://keshavraj77.github.io/Portfolio/profile.jpeg">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='14' width='44' height='34' rx='12' fill='%23e8ecf4'/%3E%3Crect x='16' y='20' width='32' height='20' rx='7' fill='%230a0f1c'/%3E%3Crect x='23' y='25' width='5' height='9' rx='2.5' fill='%234fe3c8'/%3E%3Crect x='36' y='25' width='5' height='9' rx='2.5' fill='%234fe3c8'/%3E%3Ccircle cx='32' cy='8' r='4' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("kr-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=41">
 </head>
 <body>
 
-<!-- ── LOADING SCREEN ── -->
-<div class="loading-screen" id="loading-screen">
-  <div class="loading-profile-container">
-    <div class="loading-ring-2"></div>
-    <div class="loading-ring"></div>
-    <div class="loading-profile">
-      <img src="profile.jpeg" alt="Keshav Raj">
-    </div>
-  </div>
-  <div class="loading-name">Keshav Raj</div>
-  <div class="loading-role">Software Engineer</div>
-  <div class="loading-bar">
-    <div class="loading-progress"></div>
-  </div>
-</div>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 
-<!-- ══ NAV ══ -->
-<nav>
-  <div class="nav-logo">KR</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#depth">Depth</a></li>
-    <li><a href="#skills">Skills</a></li>
+<header class="nav" id="nav">
+  <a href="#top" class="logo">KR<span>.</span></a>
+  <div class="nav-right">
+  <ul id="navList">
+    <li><a href="#skillset">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#decide">How I decide</a></li>
+        <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#education">Education</a></li>
+    <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch between dark and light theme">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
-</nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
-<!-- Mobile nav drawer -->
-<div class="nav-drawer" id="nav-drawer">
-  <button class="nav-drawer-close" id="drawer-close">✕</button>
-  <a href="#about" class="drawer-link">About</a>
-  <a href="#experience" class="drawer-link">Experience</a>
-  <a href="#depth" class="drawer-link">Depth</a>
-  <a href="#skills" class="drawer-link">Skills</a>
-  <a href="#projects" class="drawer-link">Projects</a>
-  <a href="#education" class="drawer-link">Education</a>
-  <a href="#contact" class="drawer-link">Contact</a>
+<main id="top">
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" data-cluster="overview">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="role" data-depth="10">Software Engineer · IBM watsonx Orchestrate</div>
+        <h1 data-depth="26">Keshav<br>Raj<span class="accent">.</span></h1>
+        <p class="lead" data-depth="14">I build the systems underneath AI agents: <strong>the skills engine</strong> that decides how an agent runs a task, <strong>the agent runtime</strong> itself, and the <strong>A2A protocol</strong> agents use to talk to each other. I also work on <strong>real-time voice agents in Go</strong>. I measure before I decide.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#work">See the work
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn" href="https://drive.google.com/file/d/1Pf3JUB5W4T70X8rWZjBB1urMW4dgZzok/view?usp=sharing" target="_blank" rel="noopener">Résumé
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <button class="btn" type="button" data-tour-start>Take the 60-second tour</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="portrait" id="portrait"><img src="profile.jpeg" alt="Keshav Raj" width="250" height="250"></div>
+        <div class="legend" data-depth="18">
+          <p>The stars behind you are my skills. Pick a group to fly there.</p>
+          <div class="legend-chips">
+            <button class="chip-btn" data-fly="voice" style="--c:var(--cyan)"><i></i>Voice</button>
+            <button class="chip-btn" data-fly="agents" style="--c:var(--amber)"><i></i>Agents</button>
+            <button class="chip-btn" data-fly="ml" style="--c:var(--pink)"><i></i>ML</button>
+            <button class="chip-btn" data-fly="infra" style="--c:var(--blue)"><i></i>Infra</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <a class="stat" href="#skills" style="--c:var(--amber)"><em>Agent skills</em><b>82%</b><span>smaller agent prompts. My skills engine lets customers' agents load context only when they need it: 56% less context every turn.</span></a>
+      <a class="stat" href="#voice" style="--c:var(--cyan)"><em>Real-time voice</em><b>100 → 9 pods</b><span>to serve 1,000 concurrent voice calls, after we rebuilt our Python/Pipecat voice runtime as a Go framework. I worked across the whole pipeline.</span></a>
+      <a class="stat" href="#a2a" style="--c:var(--pink)"><em>Agent-to-agent</em><b>IBM Award</b><span>Entrepreneur Award 2025 for bringing the A2A protocol to watsonx Orchestrate. Now on A2A 1.0, client and server.</span></a>
+      <a class="stat" href="#experience" style="--c:var(--blue)"><em>Data at scale</em><b>Millions</b><span>of records moved from MongoDB to PostgreSQL across data centres, with zero issues after cutover.</span></a>
+    </div>
+    <div class="scroll-hint"><span class="mouse"></span>Scroll to fly through the work</div>
+  </div>
+</section>
+
+<!-- ═════════ SKILLS GLOBE ═════════ -->
+<section id="skillset" data-cluster="quiet">
+  <div class="wrap">
+    <span class="eyebrow">Skills</span>
+    <h2 class="section-title">My skills</h2>
+    <p class="section-lead">Drag the globe to spin it. Click any skill to jump to where I've used it, or keep scrolling for the full story.</p>
+    <div class="globe-wrap" id="globe">
+      <div class="globe-stage" aria-label="3D globe of skills. Each skill is a button.">
+        <div class="globe-core" aria-hidden="true"></div>
+      </div>
+      <div class="globe-side">
+        <div class="legend-chips globe-filters">
+          <button class="chip-btn on" data-g="all" style="--c:var(--text)"><i></i>All</button>
+          <button class="chip-btn" data-g="voice" style="--c:var(--cyan)"><i></i>Voice</button>
+          <button class="chip-btn" data-g="agents" style="--c:var(--amber)"><i></i>Agents</button>
+          <button class="chip-btn" data-g="ml" style="--c:var(--pink)"><i></i>ML</button>
+          <button class="chip-btn" data-g="infra" style="--c:var(--blue)"><i></i>Infra</button>
+          <button class="chip-btn" data-g="lang" style="--c:var(--lang)"><i></i>Languages</button>
+        </div>
+        <div class="card globe-panel" data-panel aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FEATURED WORK ═════════ -->
+<section id="work" data-cluster="voice">
+  <div class="wrap">
+    <span class="eyebrow">Recent work · 2026</span>
+    <h2 class="section-title">Three things I worked on,<br>and you can play with each.</h2>
+    <p class="section-lead">Each one is a real system at IBM. The demos are simplified to show the idea in a few seconds.</p>
+
+    <div class="showcase">
+
+      <!-- 01 VOICE -->
+      <article class="case reveal" id="voice" data-cluster="voice">
+        <div class="case-text">
+          <span class="case-num">01 · Real-time voice</span>
+          <h3>Real-time voice agents in Go</h3>
+          <p class="problem">A phone call with an AI agent has to feel like a conversation. The caller can cut in at any moment, and the agent has to stop talking right away and drop everything it was about to say.</p>
+          <ul class="bullets">
+            <li>Part of the team that built a <b>Go voice-agent framework, similar to Pipecat</b> (a large Python library), designed for Go from the start. I worked across the whole pipeline: VAD → speech-to-text → turn-taking → the agent's "brain" → text-to-speech, streamed over WebSockets.</li>
+            <li><b>Why Go:</b> our Python voice controller, built on Pipecat, struggled under high concurrency. 1,000 concurrent calls needed <b>80–100 pods</b>. The Go framework handles the same load on <b>8–9</b>.</li>
+            <li>The VAD model is <b>loaded once and shared</b> by every call, so a new call adds no model start-up latency. Each call keeps only its own small state.</li>
+            <li>My standout piece: <b>interruption and cancellation</b>, the hardest part. A barge-in has to stop the audio, cancel the agent run and settle it cleanly, even mid tool call or while the caller hangs up.</li>
+            <li>Every fix I ship comes with a measurement. One example: cutting the time to the first audio byte from <b>16 ms to under 1 ms</b> in the TTS path.</li>
+          </ul>
+          <div class="metrics">
+            <span class="metric"><b>80–100 → 8–9</b> pods at 1,000 calls</span>
+            <span class="metric"><b>0</b> audio frames lost at 400 calls</span>
+            <span class="metric">TTS first byte <b>16 → &lt;1 ms</b></span>
+            <span class="metric">barge-in <b>mid tool call</b> · tested</span>
+          </div>
+          <details class="more">
+            <summary>The cancellation cases I handled</summary>
+            <div class="more-body">
+              <p><b>Barge-in during a tool call.</b> The caller interrupts while the agent is waiting on a tool. The run is cancelled, the late tool result is thrown away, and nothing reaches the caller.</p>
+              <p><b>Barge-in during settlement.</b> The interrupt lands while the previous run is still winding down. That counts as "nothing in flight", not a second cancel.</p>
+              <p><b>Caller hangs up during an interrupt.</b> The hang-up races the interrupt snapshot, and both paths still release everything.</p>
+              <p><b>The caller's next turn survives.</b> A cancel that has been accepted can't take the caller's queued turn down with it.</p>
+              <p><b>Late speech-to-text after shutdown.</b> A finished stream stays finished. Late reconnects and late audio are released, not replayed.</p>
+            </div>
+          </details>
+          <div class="tags"><span class="tag">Go</span><span class="tag">WebSockets</span><span class="tag">VAD</span><span class="tag">STT / TTS</span><span class="tag">Prometheus</span><span class="tag">k6</span></div>
+        </div>
+        <div class="case-demo" id="voiceDemo">
+          <div class="demo-head">
+            <span class="demo-title"><span class="dot"></span>live pipeline · simulated call</span>
+            <div class="demo-controls">
+              <button class="dbtn" data-vd="play">Pause</button>
+              <button class="dbtn hot" data-vd="interrupt">✋ Interrupt the agent</button>
+            </div>
+          </div>
+          <div class="vd-stage"></div>
+          <div class="vd-captions">
+            <div class="cap user"><span class="who">Caller</span><span class="txt" data-cap="user">…</span></div>
+            <div class="cap bot"><span class="who">Agent</span><span class="txt" data-cap="bot">…</span></div>
+          </div>
+          <div class="log" data-log></div>
+          <p class="demo-note">Press "Interrupt" while the agent is talking and watch the cancel travel back through the pipeline.</p>
+        </div>
+      </article>
+
+      <!-- 02 SKILLS -->
+      <article class="case reveal" id="skills" data-cluster="agents">
+        <div class="case-text">
+          <span class="case-num">02 · Agent skills</span>
+          <h3>Pipeline and planned mode: taking the LLM out of the loop</h3>
+          <p class="problem">Normally an agent runs a task by asking the LLM what to do at every single step. That's slow, costly, and every step is another chance to pick the wrong tool.</p>
+          <ul class="bullets">
+            <li>Built <b>skills with progressive disclosure</b>. The agent sees a short catalog and loads a skill's full instructions only when it needs them.</li>
+            <li>Built <b>pipeline mode</b>: the skill author writes the steps (tool calls, user prompts, choices, loops) and a deterministic engine runs them. The model's only job is to pick the skill.</li>
+            <li>Built <b>planned mode</b>: the LLM writes the whole plan <b>once</b>, code validates it with 16 checks and repairs it, then the engine runs it with zero LLM calls. Plans are cached, so a repeat request costs no planning at all.</li>
+          </ul>
+          <div class="metrics">
+            <span class="metric"><b>82%</b> smaller base prompts</span>
+            <span class="metric"><b>56%</b> less context per turn</span>
+            <span class="metric"><b>1</b> LLM call to plan · <b>0</b> to run</span>
+          </div>
+          <details class="more">
+            <summary>Why planned mode can't do worse than today</summary>
+            <div class="more-body">
+              <p><b>The LLM proposes, a program decides.</b> Every plan goes through 16 free, instant checks before anything runs. Structure: unknown steps, cycles, duplicate ids. Contract: required arguments and enum values at any depth. Truth: every literal must come from a legal source.</p>
+              <p><b>Repair, then fall back.</b> A failing plan gets two targeted repairs. If it still fails, the skill runs inline exactly like before, so the floor is today's behaviour.</p>
+              <p><b>Pauses and failures are first-class.</b> A step that needs the user pauses the run and resumes exactly where it stopped. A failure freezes what already ran and re-plans only the rest.</p>
+              <p><b>Dependencies are read, not written.</b> The model writes a flat list of steps and where each value comes from. The engine derives the order and runs independent steps in parallel.</p>
+            </div>
+          </details>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Go</span><span class="tag">DAG engine</span><span class="tag">Redis plan cache</span><span class="tag">LangGraph</span></div>
+        </div>
+        <div class="case-demo" id="skillsDemo">
+          <div class="demo-head">
+            <span class="demo-title"><span class="dot"></span>same task · three ways to run it</span>
+            <div class="demo-controls" role="tablist">
+              <button class="dbtn seg on" data-mode="inline">Inline</button>
+              <button class="dbtn seg" data-mode="pipeline">Pipeline</button>
+              <button class="dbtn seg" data-mode="planned">Planned</button>
+            </div>
+          </div>
+          <div class="sk-task"><b>User</b>"Add my daughter Sofia to my health plan."</div>
+          <div class="sk-board">
+            <div class="sk-flow" data-flow></div>
+            <div class="sk-side">
+              <div class="sk-meter llm"><span>LLM calls</span><b data-llm>0</b></div>
+              <div class="sk-meter eng"><span>steps run by code</span><b data-eng>0</b></div>
+            </div>
+          </div>
+          <p class="sk-explain" data-explain></p>
+          <div class="demo-controls"><button class="dbtn" data-sk="replay">↻ Replay</button></div>
+        </div>
+      </article>
+
+      <!-- 03 CLASSIFIER -->
+      <article class="case reveal" id="classifier" data-cluster="ml">
+        <div class="case-text">
+          <span class="case-num">03 · Small, fast ML</span>
+          <h3>A teacher-student classifier: is the agent waiting on you?</h3>
+          <p class="problem">After an agent replies, the platform has to know whether the task is blocked on the user or finished. Get it wrong and users are left stuck, or asked to reply when nothing was needed.</p>
+          <ul class="bullets">
+            <li>I chose a <b>teacher-student design</b>. A fine-tuned multilingual <b>transformer</b> (the teacher) gets the accuracy. A small <b>vector-based model</b> (the student) learns from it and runs on the hot path.</li>
+            <li>Built the training data in English, Portuguese and Japanese, plus a separate <b>1,464-case test set training never sees</b>.</li>
+            <li>Set the rules up front: catch real input-required cases at ≥90% precision, and stay within hard CPU latency and size limits so it runs inside a Go service.</li>
+          </ul>
+          <div class="metrics">
+            <span class="metric"><b>0.959</b> held-out score</span>
+            <span class="metric">teacher <b>~8 ms</b> on CPU</span>
+            <span class="metric">student <b>~0.4 ms</b> · in progress</span>
+          </div>
+          <details class="more">
+            <summary>How the teacher and student work</summary>
+            <div class="more-body">
+              <p><b>Why teacher-student.</b> The transformer was accurate but too heavy for every agent turn (~8 ms, 113 MB). Instead of trading accuracy for speed, I used it to teach a much smaller model.</p>
+              <p><b>Teacher (transformer).</b> A fine-tuned multilingual encoder (e5-small). Attention lets it read the whole reply, so it can tell "Want me to also email it?" (optional) from "Confirm the details so I can submit" (blocking). Exported to int8 ONNX and served from Go on CPU, no CGO.</p>
+              <p><b>Student (vectors).</b> No transformer runs at inference time. I took the teacher's own token vectors, compressed them from 384 to 128 dimensions with PCA, and stored them as int8. The student averages the vectors for the reply, its last sentence and the user's message, adds a few structure signals (does it end in a question?), and passes that to a small neural network.</p>
+              <p><b>How the student learns.</b> It trains on the teacher's probabilities, not just yes/no labels, so it learns how sure the teacher was. That's what keeps a model this small close to the teacher.</p>
+              <p><b>Keeping it honest.</b> Experiments ran as an automated, iterative pipeline, and a change was kept only if it beat the held-out score.</p>
+            </div>
+          </details>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">Distillation</span><span class="tag">ONNX int8</span><span class="tag">Go</span></div>
+        </div>
+        <div class="case-demo" id="clsDemo">
+          <div class="demo-head">
+            <span class="demo-title"><span class="dot"></span>one reply · two models</span>
+            <div class="demo-controls"><button class="dbtn" data-cl="next">Next example →</button></div>
+          </div>
+          <div class="cl-msg" data-msg></div>
+          <div class="lane teacher">
+            <div class="lane-head"><b>Teacher <small>· fine-tuned transformer</small></b><span class="tf-layers" data-layers><i>L1</i><i>L2</i><i>L3</i></span><span class="badge">~8 ms</span></div>
+            <div class="lane-body"><div class="tf" data-tf><svg class="tf-arcs" data-arcs></svg><div class="tf-toks" data-toks></div></div><div class="verdict" data-tv>reading…</div></div>
+            <p class="tf-cap" data-cap>&nbsp;</p>
+          </div>
+          <div class="distill"><span class="arrow">↓</span>The student learns from the teacher's confidence, not just its labels.</div>
+          <div class="lane student">
+            <div class="lane-head"><b>Student <small>· token vectors + small network</small></b><span class="badge">~0.4 ms</span></div>
+            <div class="lane-body"><div class="vecs" data-vecs></div><div class="mlp" data-mlp>MLP</div><div class="verdict" data-sv>…</div></div>
+          </div>
+          <p class="demo-note">Illustration of how each model reads a reply. The labels are what the task defines, not live model output.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- MORE RECENT WORK -->
+    <div class="grid-2">
+      <article class="card wide reveal" id="devstudio" data-cluster="agents">
+        <div class="wide-grid">
+          <div>
+            <span class="kicker">04 · Trace analyzer in Dev Studio</span>
+            <h3>"Why did my agent do that?" Answered from the trace, with the fix.</h3>
+            <p>Builders kept asking the same thing: the agent looped, forgot an answer, or never called the tool, and why? I built the analyzer in Dev Studio (a workbench I co-built). You describe what looked wrong in plain words, and it reads the run's trace, the agent's instructions and the tool schemas, then tells you the root cause and the exact change to make.</p>
+            <ul class="bullets">
+              <li><b>Code first, LLM second.</b> A raw trace is 150–250 KB, because every step re-sends the whole conversation. My extractor shrinks it to <b>3.6–8.8%</b> of that and runs <b>12 deterministic rules</b>, so counts like "retried 4 times" are exact, not guessed.</li>
+              <li>The analyzer agent only reads the rules that fired. It runs a deeper reading pass only when code couldn't find the root cause.</li>
+              <li>It's built from <b>skills</b>: one reads the trace, one fixes tool contracts, one rewrites instructions. Every fix names who owns it: the tool registration or the prompt.</li>
+              <li>The fix is one click away: open the agent, tool or skill behind any span and edit it in place.</li>
+            </ul>
+            <div class="metrics">
+              <span class="metric">trace → <b>3.6–8.8%</b> digest</span>
+              <span class="metric"><b>12</b> rules in code</span>
+              <span class="metric"><b>3</b> skills</span>
+            </div>
+          </div>
+          <div class="case-demo ta-demo" id="taDemo">
+            <div class="demo-head">
+              <span class="demo-title"><span class="dot"></span>pick what the builder saw</span>
+            </div>
+            <div class="ta-symptoms" role="tablist"></div>
+            <div class="ta-steps" data-ta-steps></div>
+            <p class="demo-note">Example cases, simplified, showing what each rule catches. Rule names are the analyzer's own.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal tilt" id="runtime" data-cluster="agents">
+        <span class="kicker">05 · Agent runtime as a library</span>
+        <h3>Anyone can embed our agent runtime in their own Go program</h3>
+        <p>The agent runtime ran only as an HTTP service. I turned it into a public Go package that runs the <em>same</em> application in-process, with the same admission, billing, audit and telemetry.</p>
+        <div class="mini before-after">
+          <div><div class="ba-label">Before</div>
+            <div class="flow"><span class="box">Voice service</span><span class="ar">— HTTP →</span><span class="box">Agent runtime service</span></div></div>
+          <div><div class="ba-label">After</div>
+            <div class="process"><small>one process</small><div class="flow"><span class="box cy">Voice service</span><span class="ar pulse">→</span><span class="box hl">agentruntime package</span></div></div></div>
+        </div>
+<pre class="code"><span class="f">rt</span>, _ := agentruntime.<span class="f">New</span>(ctx, cfg, agentruntime.Options{})
+<span class="f">run</span>, _ := rt.<span class="f">Start</span>(ctx, agentruntime.Request{AgentID: id, ...})
+<span class="c">// stream events, cancel any time, wait for a clean settle</span>
+ev, err := run.<span class="f">Next</span>(ctx)</pre>
+        <ul class="bullets">
+          <li><b>Cancel and settle</b> as first-class calls, so the voice runtime can stop a run on barge-in and know when it has fully stopped.</li>
+          <li><b>Bounded shutdown</b>: the host stops, in-flight runs drain on a deadline, and nothing leaks.</li>
+          <li>The voice runtime now runs agents <b>in-process</b> through it, with no network hop per turn.</li>
+        </ul>
+      </article>
+
+      <article class="card reveal" id="a2a" data-cluster="agents">
+        <span class="kicker">06 · Agent-to-agent protocol</span>
+        <h3>A2A 1.0, client and server</h3>
+        <p>A2A is the open protocol that lets agents built on different frameworks work together. I implemented version 1.0 on both sides, in the Go Agent Gateway and the agent runtime, and kept 0.3 clients working.</p>
+        <div class="mini flow">
+          <span class="box">any A2A agent</span><span class="ar pulse">⇄</span>
+          <span class="box hl">Agent Gateway (Go)</span><span class="ar pulse">⇄</span>
+          <span class="box cy">agent runtime</span>
+        </div>
+        <ul class="bullets">
+          <li><b>Server:</b> external agents call ours, including tasks that pause for input or auth and resume later.</li>
+          <li><b>Client:</b> our agents call external collaborators, with push callbacks, ordered task state and safe cancel of parked tasks.</li>
+          <li>Built on my earlier A2A work, which won the <b>IBM Entrepreneur Award 2025</b>.</li>
+        </ul>
+      </article>
+
+      <article class="card wide reveal" id="toolrt">
+        <div class="wide-grid">
+          <div>
+            <span class="kicker">07 · Tool execution</span>
+            <h3>How an agent's tool call actually runs</h3>
+            <p>When an agent calls a Python tool, something has to run untrusted code fast and safely. I worked on the platform's tool runtime, fixing issues across the toolkit, and know its architecture end to end.</p>
+            <ul class="bullets">
+              <li><b>Pods, not processes per call:</b> a Go scheduler places tool runs on runtime pods from a pool with capacity allocated ahead of time.</li>
+              <li><b>Dependencies install once:</b> each tool's packages are built into a virtualenv cache on a shared volume, keyed by a hash of its requirements. Later calls reuse it, with no install per call.</li>
+              <li><b>Safe under concurrency:</b> the build goes into a temp directory and is renamed into place with a completion marker, so a parallel call never sees a half-built environment.</li>
+              <li><b>Sandboxed:</b> tool code runs in its own subprocess with its own interpreter, isolated from the runtime, with timeouts.</li>
+              <li><b>My work:</b> built the endpoint that runs skill scripts (<code>/runtime/scripts/run</code>), made timeouts unwind cleanly, treated malformed executor replies as transport errors, and added perf logging.</li>
+            </ul>
+          </div>
+          <div class="case-demo ta-demo" id="trDemo">
+            <div class="demo-head">
+              <span class="demo-title"><span class="dot"></span>one tool call, step by step</span>
+              <div class="demo-controls">
+                <button class="dbtn seg on" data-tr="first">First call</button>
+                <button class="dbtn seg" data-tr="next">Next call</button>
+              </div>
+            </div>
+            <div class="sk-flow" data-tr-flow></div>
+            <p class="sk-explain" data-tr-explain></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide reveal" id="avatar" data-cluster="voice">
+        <div class="wide-grid"><div>
+        <span class="kicker">08 · Video agent (demo)</span>
+        <h3>A talking video avatar that can see your screen</h3>
+        <p>Added a Tavus video avatar to the voice runtime, plus screen sharing: once per caller turn, the agent "looks" at the newest frame through a <code>view_screen</code> tool call.</p>
+        </div><div>
+        <div class="mini bars-cmp" data-bars>
+          <div class="row"><span>look before the caller's words</span><span class="track"><span class="fill low" data-w="17"></span></span><b>1 / 6</b></div>
+          <div class="row"><span>look after the caller's words</span><span class="track"><span class="fill" data-w="86"></span></span><b>6 / 7</b></div>
+        </div>
+        <ul class="bullets">
+          <li>Measured where the screen description goes in the prompt. Placed after the caller's message, the agent used it in <b>6 of 7 turns</b>, against <b>1 of 6</b> before it.</li>
+          <li>If a look fails, the tool result says so and tells the agent not to invent what's on screen.</li>
+        </ul>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ HOW I DECIDE ═════════ -->
+<section id="decide" data-cluster="infra">
+  <div class="wrap">
+    <span class="eyebrow">How I decide</span>
+    <h2 class="section-title">Measure, compare, then commit.</h2>
+    <p class="section-lead">I don't pick an approach on opinion. Here are some of the questions I've had to answer, and what the numbers said.</p>
+    <div class="evidence">
+      <div class="ev reveal">
+        <p class="q">Why did the first audio byte take 16 ms?</p>
+        <dl><dt>Measured</dt><dd>The TTS reader waited to fill a <b>4 KB buffer</b> before releasing any audio.</dd>
+        <dt>Decided</dt><dd>Release audio as it arrives, and prove it with the runtime's own metrics.</dd></dl>
+        <p class="result">15.8–16.4 ms → 0.38–0.93 ms</p>
+      </div>
+      <div class="ev reveal d1">
+        <p class="q">Why rebuild the voice runtime in Go?</p>
+        <dl><dt>Measured</dt><dd>The Python/Pipecat controller needed <b>80–100 pods</b> for 1,000 concurrent calls. The Go version was load-tested at <b>400, 700 and 1,000</b> calls; at 400, all 137,288 audio frames arrived. The runs also caught a bug where a late transcript made the agent answer as if the caller had said nothing.</dd>
+        <dt>Decided</dt><dd>Go, with one shared VAD model and lightweight per-call state. The late-transcript bug was traced and filed as its own fix.</dd></dl>
+        <p class="result">80–100 pods → 8–9 at 1,000 calls</p>
+      </div>
+      <div class="ev reveal d2">
+        <p class="q">What if the caller interrupts mid tool call?</p>
+        <dl><dt>Measured</dt><dd>Wrote tests that interrupt at every stage: <b>before the run starts, during a tool call, while the last run is settling, and as the caller hangs up</b>.</dd>
+        <dt>Decided</dt><dd>Put a time limit on starting and cancelling, and treat a barge-in during settlement as "nothing in flight", not a second cancel.</dd></dl>
+        <p class="result">every interrupt stage covered by a test</p>
+      </div>
+      <div class="ev reveal">
+        <p class="q">Postgres or Redis for agent checkpoints?</p>
+        <dl><dt>Measured</dt><dd>Load runs with Redis on and off, plus a written Postgres vs Redis vs hybrid analysis.</dd>
+        <dt>Decided</dt><dd>The workload was write-heavy, read-light and needed history, so <b>Postgres</b> became the source of truth.</dd></dl>
+        <p class="result">JMeter · 1 → 200 virtual users</p>
+      </div>
+      <div class="ev reveal d1">
+        <p class="q">Where should the screen description go?</p>
+        <dl><dt>Measured</dt><dd>The same calls with the screen description before vs after the caller's message.</dd>
+        <dt>Decided</dt><dd>Send it as a tool call <b>after</b> the caller speaks.</dd></dl>
+        <p class="result">used in 6/7 turns vs 1/6</p>
+      </div>
+      <div class="ev reveal d2">
+        <p class="q">Is the classifier actually getting better?</p>
+        <dl><dt>Measured</dt><dd>Each change scored on a test set training never touches, including a run that <b>collapsed to 1.3% recall</b> from too little training.</dd>
+        <dt>Decided</dt><dd>Keep a change only if the held-out score improves.</dd></dl>
+        <p class="result">0.959 on 1,464 held-out cases</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ EXPERIENCE ═════════ -->
+<section id="experience" data-cluster="infra">
+  <div class="wrap">
+    <span class="eyebrow">Experience</span>
+    <h2 class="section-title">Earlier at IBM</h2>
+    <div class="role-head reveal">
+      <h3>Software Engineer <span>· IBM watsonx Orchestrate</span></h3>
+      <p>Jul 2024 – present · Bengaluru</p>
+    </div>
+    <ul class="timeline">
+      <li class="reveal"><h4>Multi-agent orchestration engine (LangGraph)</h4><p>A root agent with collaborators in isolated threads, so contexts never mix. Native, A2A and flow agents run in one graph.</p><span class="num">Python · LangGraph</span></li>
+      <li class="reveal"><h4>First A2A support in watsonx Orchestrate</h4><p>Client and server in the Python runtime, plus a Go gateway that translates A2A to our internal chat format.</p><span class="num">IBM Entrepreneur Award</span></li>
+      <li class="reveal"><h4>MongoDB → PostgreSQL migration</h4><p>Millions of records across data centres. Encoding-safe, resumable, and no issues after cutover.</p><span class="num">multi-DC · zero issues</span></li>
+      <li class="reveal"><h4>AI Gateway</h4><p>One API across OpenAI, Claude, Gemini, Bedrock, Mistral, Groq and watsonx, with routing, fallbacks and retries.</p><span class="num">10+ providers</span></li>
+      <li class="reveal"><h4>Platform work</h4><p>Production image slimmed from 6 GB to 1.5 GB. Kafka-driven tenant database setup. Plugin hooks for RBAC, PII masking and audit.</p><span class="num">6 GB → 1.5 GB</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ SIDE PROJECTS ═════════ -->
+<section id="projects" data-cluster="agents">
+  <div class="wrap">
+    <span class="eyebrow">Side projects</span>
+    <h2 class="section-title">Things I build for fun</h2>
+    <div class="projects">
+      <a class="proj reveal" href="https://github.com/keshavraj77/AgentComm" target="_blank" rel="noopener">
+        <h4>AgentComm</h4><p>A desktop app for building multi-agent workflows visually, with MCP tools and A2A agents on one canvas.</p><span class="link">github ↗</span></a>
+      <a class="proj reveal d1" href="https://github.com/keshavraj77/Interview_prep_agent_a2a" target="_blank" rel="noopener">
+        <h4>Interview Prep Agent</h4><p>An A2A agent that researches resources and builds a day-by-day study plan for a target role.</p><span class="link">github ↗</span></a>
+      <a class="proj reveal d2" href="https://github.com/rajtecheduinternship/Internshipform" target="_blank" rel="noopener">
+        <h4>Internship Portal</h4><p>Built for a client: students register and get a personal QR code for check-in. Used in production.</p><span class="link">github ↗</span></a>
+      <a class="proj reveal d3" href="https://github.com/keshavraj77/Quiz-Competition" target="_blank" rel="noopener">
+        <h4>Live Quiz App</h4><p>Real-time quiz with live scoring, run at a client's competition event without downtime.</p><span class="link">github ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ABOUT ═════════ -->
+<section id="about" data-cluster="overview">
+  <div class="wrap">
+    <span class="eyebrow">About</span>
+    <h2 class="section-title">Recognition & background</h2>
+    <div class="about-grid">
+      <div class="card reveal" id="awards">
+        <p class="card-title">Recognition</p>
+        <div class="award"><span class="medal">’25</span><div><h4>IBM Entrepreneur Award 2025</h4><p>For bringing A2A protocol support to watsonx Orchestrate, so agents across platforms can work together.</p></div></div>
+        <div class="award"><span class="medal">1st</span><div><h4>IBM Hackathon, 1st place</h4><p>Led the team and presented at several IBM technical events.</p></div></div>
+        <div class="award"><span class="medal">9.65</span><div><h4>College topper, B.Tech IT</h4><p>Cochin University of Science and Technology (CUSAT), 2020–2024.</p></div></div>
+        <div class="award"><span class="medal">+</span><div><h4>Outside the code</h4><p>Captained the IT department's cricket team to a championship, won Hindi elocution, and ran placements for my department.</p></div></div>
+      </div>
+      <div class="card reveal d1">
+        <p class="card-title">Education</p>
+        <div class="award"><span class="medal">B.Tech</span><div><h4>Information Technology, CUSAT</h4><p>2020–2024 · GPA 9.65 · college topper</p></div></div>
+        <div class="award"><span class="medal">XII</span><div><h4>CBSE, Sri Chaitanya Techno School</h4><p>2019 · 87.9%</p></div></div>
+        <div class="award"><span class="medal">X</span><div><h4>CBSE, Golden Bell Public School</h4><p>2017 · 95%</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CONTACT ═════════ -->
+<section id="contact" class="contact" data-cluster="overview">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2 class="section-title reveal">Let's talk.</h2>
+    <p class="section-lead reveal">I'm happy to talk about voice agents, agent runtimes, or anything in between.</p>
+    <div class="cta-row reveal">
+      <a class="btn primary" href="mailto:keshavrajpc@gmail.com">keshavrajpc@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/keshav-raj-107673222/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/keshavraj77" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://drive.google.com/file/d/1Pf3JUB5W4T70X8rWZjBB1urMW4dgZzok/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Designed and built by Keshav Raj · 2026</footer>
+
+<!-- Robot guide -->
+<div id="spot" aria-hidden="true"></div>
+<div id="bot" class="instant">
+  <div class="bubble" id="bubble" role="dialog" aria-live="polite"></div>
+  <button class="bot-btn" id="botBtn" aria-label="Open the guide">
+    <span class="bot-ping" id="botPing"></span>
+    <div class="bot-float">
+      <svg class="bot-svg" id="botSvg" viewBox="0 0 80 96" aria-hidden="true">
+        <path class="flame" d="M33 84 Q40 100 47 84 Z"/>
+        <line x1="40" y1="16" x2="40" y2="6" stroke="#c7cede" stroke-width="2.5"/>
+        <circle class="ant-ball" cx="40" cy="5" r="4"/>
+        <rect class="shell-2" x="7" y="27" width="7" height="14" rx="3"/>
+        <rect class="shell-2" x="66" y="27" width="7" height="14" rx="3"/>
+        <rect class="shell" x="12" y="15" width="56" height="40" rx="15"/>
+        <rect class="screen" x="18" y="21" width="44" height="28" rx="10"/>
+        <g id="eyes">
+          <rect class="eye" x="27" y="28" width="7" height="11" rx="3.5"/>
+          <rect class="eye" x="46" y="28" width="7" height="11" rx="3.5"/>
+        </g>
+        <path class="mouth" d="M36 43 Q40 46 44 43"/>
+        <rect class="arm l" x="14" y="58" width="8" height="18" rx="4"/>
+        <rect class="arm r" x="58" y="58" width="8" height="18" rx="4"/>
+        <rect class="shell" x="23" y="56" width="34" height="27" rx="11"/>
+        <circle class="chest" cx="40" cy="68" r="3.5"/>
+        <rect class="shell-2" x="33" y="76" width="14" height="3" rx="1.5"/>
+      </svg>
+    </div>
+    <span class="bot-shadow"></span>
+  </button>
 </div>
 
-<!-- ══ HERO ══ -->
-<section id="hero">
-  <canvas id="bg-canvas"></canvas>
-  <div class="hero-content">
-    <div class="hero-profile" id="hero-profile">
-      <img src="profile.jpeg" alt="Keshav Raj">
-    </div>
-    <div class="hero-badge"><span></span> Available for new opportunities</div>
-    <h1 class="hero-name">Keshav Raj</h1>
-    <p class="hero-typewriter">
-      <span id="typewriter-text"></span><span class="cursor">|</span>
-    </p>
-    <p class="hero-sub">
-      Building the infrastructure that makes AI agents communicate, reason, and scale —
-      across IBM Cloud, AWS, and on-premises enterprise deployments.
-    </p>
-    <div class="hero-btns">
-      <a href="https://drive.google.com/file/d/1Pf3JUB5W4T70X8rWZjBB1urMW4dgZzok/view?usp=sharing" class="btn-primary" target="_blank" rel="noopener">
-        <i class="fas fa-download"></i> Download Resume
-      </a>
-      <a href="#contact" class="btn-secondary">
-        <i class="fas fa-envelope"></i> Get in Touch
-      </a>
-    </div>
-  </div>
-  <div class="scroll-indicator">
-    <span>SCROLL</span>
-    <i class="fas fa-chevron-down"></i>
-  </div>
-</section>
-
-<!-- ── FLOATING AVATAR (always visible after hero) ── -->
-<div class="floating-avatar" id="floating-avatar">
-  <img src="profile.jpeg" alt="Keshav Raj">
-  <div class="floating-avatar-tip">↑ Back to top</div>
-</div>
-
-<!-- ══ ABOUT ══ -->
-<section id="about">
-  <div class="about-grid">
-    <div class="about-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.1">
-      <p class="about-greeting">HEY THERE 👋</p>
-      <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:20px;letter-spacing:-0.5px;">
-        I build things that make<br><span style="background:linear-gradient(135deg,#6366f1,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AI agents work.</span>
-      </h2>
-      <div class="about-text">
-        <p>
-          I'm a Software Engineer at <strong>IBM</strong>, working on the core infrastructure
-          of an enterprise AI-agent orchestration platform. My day-to-day is designing and
-          implementing the systems that let agents communicate, reason, delegate work,
-          and stay grounded — across multi-cloud and on-premises deployments.
-        </p>
-        <p>
-          Before IBM, I was the <strong>college topper in Information Technology</strong>
-          at CUSAT. Outside work, I build personal agent projects — from a
-          full visual multi-agent workflow builder to an A2A-compliant interview prep agent.
-        </p>
-      </div>
-      <div class="about-links">
-        <a href="mailto:keshavrajpc@gmail.com" class="about-link"><i class="fas fa-envelope"></i> keshavrajpc@gmail.com</a>
-        <a href="https://github.com/keshavraj77" target="_blank" class="about-link"><i class="fab fa-github"></i> keshavraj77</a>
-        <a href="https://www.linkedin.com/in/keshav-raj-107673222/" target="_blank" class="about-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
-      </div>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card" data-tilt data-tilt-max="12">
-        <div class="stat-number" data-target="82">0</div>
-        <div class="stat-label">% reduction in<br>system prompt tokens</div>
-      </div>
-      <div class="stat-card" data-tilt data-tilt-max="12">
-        <div class="stat-number" data-target="9.65" data-decimal>0</div>
-        <div class="stat-label">GPA — College<br>Topper in IT</div>
-      </div>
-      <div class="stat-card" data-tilt data-tilt-max="12">
-        <div class="stat-number" data-suffix="M+">0</div>
-        <div class="stat-label" data-target="10" data-suffix="M+">Records migrated<br>across data centers</div>
-      </div>
-      <div class="stat-card" data-tilt data-tilt-max="12">
-        <div class="stat-number" data-target="75">0</div>
-        <div class="stat-label">% container image<br>size reduction</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ EXPERIENCE ══ -->
-<section id="experience">
-  <div class="section-label">Career</div>
-  <h2 class="section-title">Work <span>Experience</span></h2>
-
-  <div class="exp-header-row glass-card">
-    <div class="exp-company-logo">IBM</div>
-    <div class="exp-meta" style="flex:1;">
-      <h3>Software Engineer — watsonx Orchestrate</h3>
-      <p>July 2024 – Present &nbsp;·&nbsp; Bangalore, India</p>
-      <div class="exp-tags">
-        <span class="tag tag-indigo">SaaS</span>
-        <span class="tag tag-cyan">IBM Cloud</span>
-        <span class="tag tag-purple">AWS</span>
-        <span class="tag tag-green">On-Premises</span>
-      </div>
-    </div>
-    <div style="text-align:right;flex-shrink:0;">
-      <div style="font-size:0.75rem;color:var(--muted);">Deployment</div>
-      <div style="font-size:0.85rem;font-weight:600;color:var(--text);margin-top:2px;">Enterprise Scale</div>
-    </div>
-  </div>
-
-  <div class="work-grid">
-
-    <div class="work-card fade-up">
-      <div class="work-icon" style="background:rgba(99,102,241,0.12);">⚡</div>
-      <div class="work-title">LangGraph Multi-Agent Orchestration Engine</div>
-      <div class="work-desc">
-        Spearheaded the design and implementation of a LangGraph-based agent orchestration pattern where agents
-        reason and select tools in a single inference step — no separate planning phase. The engine manages
-        <strong style="color:var(--text);">isolated virtual conversation threads</strong> between a root agent and each of its collaborators,
-        so their contexts never bleed into each other regardless of how many agents are in the graph.
-        The graph supports <strong style="color:var(--text);">three agent types in a single unified flow</strong>: native agents (standard ReAct),
-        external A2A agents (calling remote agent servers), and flow-based agents (sub-workflows).
-        The engine auto-selects the correct execution path based on the model in use —
-        different inference providers require different tool-calling conventions, and the graph handles
-        that transparently so the calling code never needs to know which backend it's talking to.
-      </div>
-      <div class="work-metric"><i class="fas fa-code-branch"></i> LangGraph · Groq · Bedrock · Cerebras · vLLM · Python asyncio</div>
-    </div>
-
-    <div class="work-card fade-up">
-      <div class="work-icon" style="background:rgba(168,85,247,0.12);">🧠</div>
-      <div class="work-title">Progressive-Disclosure Skill Execution System</div>
-      <div class="work-desc">
-        Agents were hallucinating and picking the wrong tools because their prompts carried the full context
-        of every possible task at once — too much noise for the model to stay focused.
-        The fix: a <strong style="color:var(--text);">progressive-disclosure architecture</strong> where a compact skill catalog sits in the
-        system prompt for intent classification, and only the selected skill's full instructions and tools
-        are injected on-demand. Two loading modes were built:
-        <strong style="color:var(--text);">Inline mode</strong> — the skill is injected directly into the current turn's context window;
-        <strong style="color:var(--text);">Fork mode</strong> — the skill runs inside an isolated sub-graph so it can't affect the root agent's state.
-        The system shipped end-to-end: a CLI (<code style="font-family:'JetBrains Mono',monospace;font-size:0.8em;">skills import / update / list / export / upload-script</code>),
-        an object-storage-backed script loader (MinIO / IBM COS), and the runtime injection engine inside the orchestration graph.
-        Result: <strong style="color:var(--cyan);">82% smaller base system prompts</strong>, <strong style="color:var(--cyan);">56% less context per turn</strong>, and a measurable drop in tool-selection hallucinations.
-      </div>
-      <div class="work-metric">
-        <i class="fas fa-chart-line"></i> 82% smaller base prompts · 56% less per-turn context · CLI + Object Storage
-      </div>
-    </div>
-
-    <div class="work-card fade-up">
-      <div class="work-icon" style="background:rgba(6,182,212,0.12);">🔗</div>
-      <div class="work-title">A2A Protocol — Client &amp; Server Implementations</div>
-      <div class="work-desc">
-        Implemented both sides of the Agent-to-Agent (A2A) open protocol — the standard that lets AI agents
-        built on different frameworks communicate with each other.
-        <br><br>
-        <strong style="color:var(--text);">Client (our platform calls external agents):</strong> Built a LangGraph→A2A JSON-RPC adapter
-        with multi-turn correlation tracking so a single conversation can span multiple A2A round trips.
-        Async push-notification callbacks land over <strong style="color:var(--text);">Redis Streams</strong> so external agents can
-        push updates without the client polling. A <strong style="color:var(--text);">3-tier task-state classifier</strong>
-        (deterministic rules → heuristic pattern matching → LLM fallback) minimises latency on the critical path
-        by only escalating to the LLM when rules can't resolve the state.
-        <br><br>
-        <strong style="color:var(--text);">Server (external systems call our agents):</strong> Exposed
-        <code style="font-family:'JetBrains Mono',monospace;font-size:0.8em;">message/send</code>,
-        <code style="font-family:'JetBrains Mono',monospace;font-size:0.8em;">message/stream</code>,
-        <code style="font-family:'JetBrains Mono',monospace;font-size:0.8em;">tasks/get / list / cancel</code> JSON-RPC endpoints
-        with lazy task creation, <strong style="color:var(--text);">deterministic SHA-256 artifact IDs</strong> for retry-safe
-        idempotency, and dual-signal cancellation (local file marker + Redis pub/sub) that propagates
-        across all pods in under 1 ms.
-      </div>
-      <div class="work-metric"><i class="fas fa-bolt"></i> Dual-signal cancellation &lt;1ms across pods · Redis Streams · SHA-256 artifact IDs</div>
-    </div>
-
-    <div class="work-card fade-up">
-      <div class="work-icon" style="background:rgba(16,185,129,0.12);">🚀</div>
-      <div class="work-title">Agent Gateway Microservice (Go)</div>
-      <div class="work-desc">
-        Implemented a standalone Go (Gin) microservice that acts as the single entry point for all external
-        agent communication. Its core role is <strong style="color:var(--text);">protocol translation</strong>: it speaks
-        A2A JSON-RPC to the outside world and the platform's internal chat format on the inside —
-        so neither the external caller nor the internal agent needs to know about the other's protocol.
-        <br><br>
-        Built to handle both <strong style="color:var(--text);">SSE streaming</strong> (real-time token-by-token responses for callers
-        that support it) and synchronous request-response modes. Push-notification forwarding runs
-        over <strong style="color:var(--text);">Redis Streams</strong> so external systems receive async callbacks when long-running
-        tasks complete. Auth is JWT-based with support for both HMAC (HS256) and RSA (RS256) signing,
-        covering the key-management requirements of both SaaS and on-premises deployments.
-        Packaged as a Docker container and deployed across SaaS, IBM Cloud, and on-premises environments.
-      </div>
-      <div class="work-metric"><i class="fas fa-server"></i> Go · Gin · Redis Streams · SSE · JWT (HMAC / RS256) · Docker</div>
-    </div>
-
-    <div class="work-card fade-up">
-      <div class="work-icon" style="background:rgba(236,72,153,0.12);">🗄️</div>
-      <div class="work-title">MongoDB → PostgreSQL Migration — Millions of Records, Multiple Data Centers</div>
-      <div class="work-desc">
-        Led the migration of the entire document and chunk store from MongoDB to PostgreSQL across multiple
-        data centers with no issues reported post-migration.
-        <br><br>
-        The hardest part wasn't volume — it was <strong style="color:var(--text);">character encoding incompatibility</strong>.
-        MongoDB permitted character sequences and byte patterns that PostgreSQL outright rejects at the driver level —
-        years of production data had accumulated edge cases that would silently fail or corrupt on import.
-        Built a <strong style="color:var(--text);">multi-stage sanitisation pipeline</strong>: encoding detection (charset-normalizer),
-        Unicode normalisation (NFC), and targeted character replacement, handling every edge case reliably
-        at high throughput without data loss.
-        <br><br>
-        On the performance side: <strong style="color:var(--text);">asyncpg</strong> with 6,000-row batch inserts,
-        Python <strong style="color:var(--text);">multiprocessing</strong> for parallelism across data centers,
-        <strong style="color:var(--text);">IBM COS (boto3)</strong> for intermediate artifact storage,
-        and <strong style="color:var(--text);">exponential-backoff retry</strong> for transient failures —
-        making the pipeline resumable and safe to re-run at any point.
-      </div>
-      <div class="work-metric"><i class="fas fa-database"></i> asyncpg · 6K rows/batch · multiprocessing · IBM COS · exponential-backoff retry</div>
-    </div>
-
-    <div class="work-card fade-up">
-      <div class="work-icon" style="background:rgba(251,191,36,0.12);">🛡️</div>
-      <div class="work-title">Plugin Framework, Infrastructure &amp; Data Systems</div>
-      <div class="work-desc">
-        Several cross-cutting platform improvements shipped across different areas:
-        <br><br>
-        <strong style="color:var(--text);">Plugin Hook System:</strong> Worked on a pre/post-invoke plugin framework that lets
-        RBAC enforcement, PII masking, and audit logging attach to agent invocations without touching any
-        core agent code. Each plugin fires on a defined hook point and can short-circuit execution if needed.
-        <br><br>
-        <strong style="color:var(--text);">Container Optimisation:</strong> Reduced the production Docker image from
-        <strong style="color:var(--cyan);">6 GB → 1.5 GB (75% reduction)</strong> via multi-stage builds and systematic
-        dependency pruning — removing dev tools, test frameworks, and transitive packages that had no place in
-        a production image.
-        <br><br>
-        <strong style="color:var(--text);">Multi-Tenant DB Architecture:</strong> Implemented per-tenant isolated database provisioning
-        driven by Kafka events — when a new tenant is onboarded, the event triggers automatic schema creation and
-        seeding without manual intervention.
-        <br><br>
-        <strong style="color:var(--text);">Cron-Based Data Retention:</strong> Built scheduled jobs that purge conversation records older
-        than 30 days, keeping storage costs predictable at scale.
-        <br><br>
-        <strong style="color:var(--text);">Long-Term Memory (LTM) Layer:</strong> Built a PostgreSQL JSON abstraction that preserves
-        existing NoSQL-style query semantics while gaining SQL indexing and ACID guarantees — so agents could
-        retain cross-session memory without a schema rewrite.
-      </div>
-      <div class="work-metric"><i class="fas fa-compress-arrows-alt"></i> 6 GB → 1.5 GB container · Kafka · Cron · LTM · Multi-tenant DB</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ ENGINEERING DEPTH ══ -->
-<section id="depth">
-  <div class="section-label">Beyond the Résumé</div>
-  <h2 class="section-title">Platform Engineering <span>Depth</span></h2>
-  <p style="color:var(--muted);margin-top:-32px;margin-bottom:36px;font-size:0.9rem;">
-    Knowledge earned by working across every repo of an enterprise agent platform — gateways, runtimes, proxies, state layers, and the infrastructure between them.
-  </p>
-
-  <div class="depth-grid">
-
-    <div class="depth-card fade-up">
-      <div class="depth-head"><span class="depth-emoji">🌐</span><h3>LLM Gateways &amp; Providers</h3></div>
-      <ul>
-        <li>Worked on the platform's <strong>AI Gateway</strong> — the proxy layer every LLM call flows through, translating one unified API to each provider's dialect.</li>
-        <li>Hands-on with <strong>OpenAI GPT, Anthropic Claude, Google Gemini / Vertex, AWS Bedrock, Llama, Mistral, Groq, Cerebras, watsonx</strong> — including reasoning models.</li>
-        <li>Know each provider's <strong>edge cases and failure modes</strong> — where a request shape, streaming format, or tool-call convention breaks, and how to handle it in transformers.</li>
-        <li>Retries, fallbacks, load balancing, conditional routing, response caching, and guardrail plugins in the gateway pipeline.</li>
-      </ul>
-    </div>
-
-    <div class="depth-card fade-up">
-      <div class="depth-head"><span class="depth-emoji">🔀</span><h3>Proxies, Routing &amp; nginx</h3></div>
-      <ul>
-        <li>How <strong>reverse proxies and nginx</strong> actually work in production — routing rules, header propagation, cookie domains, OIDC callback flows.</li>
-        <li><strong>Protocol-translation gateways</strong>: A2A JSON-RPC on the outside, internal chat format on the inside — neither side knows about the other.</li>
-        <li><strong>SSE streaming through proxy layers</strong> — keeping token-by-token responses alive across hops, plus synchronous request-response fallback.</li>
-      </ul>
-    </div>
-
-    <div class="depth-card fade-up">
-      <div class="depth-head"><span class="depth-emoji">⚙️</span><h3>Stateful &amp; Stateless Runtimes</h3></div>
-      <ul>
-        <li>Know how the <strong>same chat-completion API can run stateful or stateless</strong> — and built both, in Python and in a Go runtime implementing the same patterns.</li>
-        <li>Built the <strong>state layer</strong>: a state-machine engine with step-by-step checkpointing — time-sortable checkpoint IDs, lineage/fork history, resume from any snapshot.</li>
-        <li>Ports-and-adapters architecture so business logic never touches infrastructure directly — Postgres, Redis, gateway, and billing all live behind interfaces.</li>
-      </ul>
-    </div>
-
-    <div class="depth-card fade-up">
-      <div class="depth-head"><span class="depth-emoji">🛠️</span><h3>Tool Calling &amp; Interrupts</h3></div>
-      <ul>
-        <li>Deep experience with <strong>how tool calling works</strong> across providers — and the many real-world scenarios where it fails: malformed arguments, wrong tool picked, convention mismatches between backends.</li>
-        <li>Know how <strong>interrupts and human-in-the-loop</strong> work inside an agent loop — pausing mid-execution, persisting pending interrupts, resuming exactly where the agent stopped.</li>
-        <li>Enabled users to <strong>upload files and artifacts mid-conversation</strong> — human input flows into the loop without the agent losing its agentic behavior.</li>
-      </ul>
-    </div>
-
-    <div class="depth-card fade-up">
-      <div class="depth-head"><span class="depth-emoji">🤝</span><h3>Multi-Agent Collaboration</h3></div>
-      <ul>
-        <li>Built the <strong>collaborator pattern</strong> in the Python runtime — a root agent that calls multiple collaborator agents and merges their work.</li>
-        <li>Isolated virtual conversation threads per collaborator, so agent contexts never bleed into each other regardless of graph size.</li>
-        <li>Know how <strong>agentic platforms are built end-to-end</strong> — from orchestration graph to gateway to state layer to billing.</li>
-      </ul>
-    </div>
-
-    <div class="depth-card fade-up">
-      <div class="depth-head"><span class="depth-emoji">📊</span><h3>Performance-Driven Decisions</h3></div>
-      <ul>
-        <li>Never pick an architecture on opinion — <strong>run the load tests first</strong>. JMeter campaigns from 1 to 200 virtual users, multi-turn conversation scenarios.</li>
-        <li>Example: chose the checkpoint backend only after <strong>Redis on/off comparison runs</strong> and a written Postgres-vs-Redis-vs-hybrid analysis — the workload was write-heavy, read-light, lineage-dependent, so Postgres won as source of truth.</li>
-        <li>Same discipline applied across the platform: measure, compare, document, then commit.</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ SKILLS ══ -->
-<section id="skills">
-  <div class="section-label">Tech Stack</div>
-  <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
-
-  <div class="skills-tabs">
-    <button class="skill-tab active" data-cat="all">All</button>
-    <button class="skill-tab" data-cat="languages">Languages</button>
-    <button class="skill-tab" data-cat="ai">AI & Agents</button>
-    <button class="skill-tab" data-cat="backend">Backend</button>
-    <button class="skill-tab" data-cat="databases">Databases</button>
-    <button class="skill-tab" data-cat="cloud">Cloud & Infra</button>
-    <button class="skill-tab" data-cat="frontend">Frontend</button>
-  </div>
-
-  <div class="skill-chips" id="skill-chips">
-    <!-- injected by JS -->
-  </div>
-</section>
-
-<!-- ══ PROJECTS ══ -->
-<section id="projects">
-  <div class="section-label">Personal Work</div>
-  <h2 class="section-title">Side <span>Projects</span></h2>
-  <p style="color:var(--muted);margin-top:-32px;margin-bottom:36px;font-size:0.9rem;">Hover a card to flip it for full details. GitHub links are on the front and back.</p>
-
-  <div class="projects-grid">
-
-    <div class="flip-container">
-      <div class="flip-card">
-        <div class="flip-front">
-          <div class="proj-header" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
-            <div class="proj-header-icon">🤖</div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-name">AgentComm</div>
-            <div class="proj-short">Visual multi-agent orchestration desktop platform with workflow builder, MCP integration and A2A protocol support.</div>
-            <div class="proj-tags">
-              <span class="tag tag-indigo">Python</span>
-              <span class="tag tag-cyan">LangGraph</span>
-              <span class="tag tag-purple">A2A</span>
-              <span class="tag tag-green">MCP</span>
-            </div>
-            <a href="https://github.com/keshavraj77/AgentComm" target="_blank" class="proj-github-front">
-              <i class="fab fa-github"></i> keshavraj77/AgentComm
-            </a>
-          </div>
-        </div>
-        <div class="flip-back">
-          <div>
-            <div class="flip-back-title">AgentComm — Multi-Agent Orchestration Platform</div>
-            <div class="flip-back-desc">
-              A full desktop platform (PyQt6) for building and running multi-agent AI workflows visually.
-              <br><br>
-              <strong>Visual Workflow Builder (Swarm Pattern):</strong> Canvas-based drag-and-drop editor
-              (n8n-style) where users create agent workflows as graphs — nodes are A2A agents or LLMs,
-              edges define data flow. Users can set up swarm-style patterns where multiple agents operate
-              on a shared task. LangGraph StateGraph executes the graph with automatic parallel detection:
-              nodes sharing a source run concurrently via <code>asyncio.gather()</code>; others chain sequentially.
-              SQLite checkpointing enables mid-execution recovery if the workflow is interrupted.
-              <br><br>
-              <strong>MCP Server Integration:</strong> Full Model Context Protocol support over both
-              stdio (local subprocess tools) and SSE (remote tool servers) transports. Tools are discovered
-              at runtime and converted to provider-native formats — OpenAI <code>tool_calls</code>,
-              Anthropic Claude <code>tool_use</code>, Gemini <code>function_call</code> — so any connected LLM
-              can call external tools without format-specific code.
-              <br><br>
-              <strong>Multi-LLM + A2A:</strong> Supports OpenAI, Gemini, Claude, and Ollama in the same
-              workflow. A2A client with SSE streaming, async push-notification webhooks (FastAPI + ngrok
-              tunnelling), and multi-turn correlation tracking.
-            </div>
-          </div>
-          <a href="https://github.com/keshavraj77/AgentComm" target="_blank" class="flip-back-link">
-            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip-container">
-      <div class="flip-card">
-        <div class="flip-front">
-          <div class="proj-header" style="background:linear-gradient(135deg,#064e3b,#065f46);">
-            <div class="proj-header-icon">🎯</div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-name">Interview Prep Agent</div>
-            <div class="proj-short">A2A-compliant multi-turn AI agent that builds personalised interview preparation plans using Gemini 2.0 Flash.</div>
-            <div class="proj-tags">
-              <span class="tag tag-green">LangGraph</span>
-              <span class="tag tag-cyan">Gemini 2.0</span>
-              <span class="tag tag-indigo">A2A SDK</span>
-            </div>
-            <a href="https://github.com/keshavraj77/Interview_prep_agent_a2a" target="_blank" class="proj-github-front">
-              <i class="fab fa-github"></i> keshavraj77/Interview_prep_agent_a2a
-            </a>
-          </div>
-        </div>
-        <div class="flip-back">
-          <div>
-            <div class="flip-back-title">Interview Prep Agent (A2A Protocol)</div>
-            <div class="flip-back-desc">
-              An A2A-protocol-compliant multi-turn AI agent built to demonstrate the full spec in a
-              realistic use case. Powered by LangGraph ReAct loop + Gemini 2.0 Flash.
-              <br><br>
-              The agent understands your intent conversationally (no keyword matching — natural language
-              parsed by the LLM), then conducts live research to find relevant preparation resources.
-              Each resource is ranked on a 0–10 relevance score with a written explanation, so you know
-              <em>why</em> each one was recommended, not just that it was.
-              <br><br>
-              From the ranked resources it synthesises a personalised, day-by-day study plan tailored
-              to your timeline and target role. For long-running research tasks, the agent uses
-              A2A's async push-notification callbacks — results are delivered to a webhook
-              rather than holding the connection open.
-              <br><br>
-              Built using the official Google A2A SDK and designed to be callable by any A2A-compatible
-              orchestrator, including AgentComm.
-            </div>
-          </div>
-          <a href="https://github.com/keshavraj77/Interview_prep_agent_a2a" target="_blank" class="flip-back-link">
-            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip-container">
-      <div class="flip-card">
-        <div class="flip-front">
-          <div class="proj-header" style="background:linear-gradient(135deg,#1e3a5f,#1e40af);">
-            <div class="proj-header-icon">🎓</div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-name">Internship Registration Portal</div>
-            <div class="proj-short">Client-commissioned portal where students register for internships and instantly receive personalised QR codes.</div>
-            <div class="proj-tags">
-              <span class="tag tag-cyan">JavaScript</span>
-              <span class="tag tag-indigo">HTML/CSS</span>
-              <span class="tag tag-purple">QR API</span>
-            </div>
-            <a href="https://github.com/rajtecheduinternship/Internshipform" target="_blank" class="proj-github-front">
-              <i class="fab fa-github"></i> rajtecheduinternship/Internshipform
-            </a>
-          </div>
-        </div>
-        <div class="flip-back">
-          <div>
-            <div class="flip-back-title">Internship Registration Portal</div>
-            <div class="flip-back-desc">
-              Built for a client to manage student internship registrations.
-              Students fill out an application form and immediately receive a personalised QR code
-              used for identity verification and on-site check-in at internship events.
-              Fully deployed and actively used in production.
-            </div>
-          </div>
-          <a href="https://github.com/rajtecheduinternship/Internshipform" target="_blank" class="flip-back-link">
-            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip-container">
-      <div class="flip-card">
-        <div class="flip-front">
-          <div class="proj-header" style="background:linear-gradient(135deg,#4a1942,#7c3aed);">
-            <div class="proj-header-icon">🏆</div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-name">Quiz Competition App</div>
-            <div class="proj-short">Real-time quiz platform built for and deployed at a live client competition event with live scoring.</div>
-            <div class="proj-tags">
-              <span class="tag tag-purple">JavaScript</span>
-              <span class="tag tag-indigo">HTML/CSS</span>
-            </div>
-            <a href="https://github.com/keshavraj77/Quiz-Competition" target="_blank" class="proj-github-front">
-              <i class="fab fa-github"></i> keshavraj77/Quiz-Competition
-            </a>
-          </div>
-        </div>
-        <div class="flip-back">
-          <div>
-            <div class="flip-back-title">Real-Time Quiz Competition App</div>
-            <div class="flip-back-desc">
-              Deployed for a live client competition event. Participants answer timed questions
-              with real-time scoring and a live leaderboard. Handled concurrent participants
-              smoothly during the event with no downtime.
-            </div>
-          </div>
-          <a href="https://github.com/keshavraj77/Quiz-Competition" target="_blank" class="flip-back-link">
-            <i class="fab fa-github"></i> View on GitHub <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ EDUCATION & ACHIEVEMENTS ══ -->
-<section id="education">
-  <div class="section-label">Background</div>
-  <h2 class="section-title">Education &amp; <span>Achievements</span></h2>
-
-  <div class="edu-ach-grid">
-    <div>
-      <h3 style="font-size:1rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">Education</h3>
-      <div class="edu-cards">
-        <div class="edu-card">
-          <div class="edu-icon">🎓</div>
-          <div>
-            <div class="edu-deg">B.Tech — Information Technology</div>
-            <div class="edu-school">Cochin University of Science and Technology (CUSAT)</div>
-            <div class="edu-score">2020 – 2024 &nbsp;·&nbsp; GPA 9.65 &nbsp;·&nbsp; 90.58% &nbsp;·&nbsp; College Topper</div>
-          </div>
-        </div>
-        <div class="edu-card">
-          <div class="edu-icon">📚</div>
-          <div>
-            <div class="edu-deg">12th Boards — CBSE</div>
-            <div class="edu-school">Sri Chaitanya Techno School</div>
-            <div class="edu-score">2018 – 2019 &nbsp;·&nbsp; 87.9%</div>
-          </div>
-        </div>
-        <div class="edu-card">
-          <div class="edu-icon">📖</div>
-          <div>
-            <div class="edu-deg">10th Boards — CBSE</div>
-            <div class="edu-school">Golden Bell Public School</div>
-            <div class="edu-score">2016 – 2017 &nbsp;·&nbsp; 95%</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <h3 style="font-size:1rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">Achievements</h3>
-      <div class="ach-cards">
-        <div class="ach-card">
-          <div class="ach-icon">🥇</div>
-          <div>
-            <div class="ach-title">College Topper — Information Technology</div>
-            <div class="ach-desc">Highest GPA of 9.65 across all semesters in B.Tech IT at CUSAT</div>
-          </div>
-        </div>
-        <div class="ach-card highlight-award" style="overflow: hidden;">
-          <div class="ach-icon" style="position:relative; z-index:1;">🏅</div>
-          <div style="position:relative; z-index:1;">
-            <div class="ach-title" style="color:#c084fc; text-shadow: 0 0 10px rgba(168,85,247,0.5);">IBM Entrepreneur Award 2025</div>
-            <div class="ach-desc" style="color:#d8b4fe;">Recognised for pioneering A2A protocol support in watsonx Orchestrate — enabling seamless cross-agent collaboration and autonomous workflows across IBM India. Oct 2025.</div>
-          </div>
-        </div>
-        <div class="ach-card">
-          <div class="ach-icon">🏆</div>
-          <div>
-            <div class="ach-title">IBM Hackathon — 1st Place</div>
-            <div class="ach-desc">Led team to first prize; represented team at multiple IBM technical events</div>
-          </div>
-        </div>
-        <div class="ach-card">
-          <div class="ach-icon">🏏</div>
-          <div>
-            <div class="ach-title">Cricket Team Captain — Championship Title</div>
-            <div class="ach-desc">Captained IT dept. cricket team to the inter-department championship</div>
-          </div>
-        </div>
-        <div class="ach-card">
-          <div class="ach-icon">🎙️</div>
-          <div>
-            <div class="ach-title">Elocution Winner & Placement Coordinator</div>
-            <div class="ach-desc">1st place Hindi elocution · Managed campus recruitment for IT dept.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ CONTACT ══ -->
-<section id="contact">
-  <div class="section-label">Let's Talk</div>
-  <h2 class="section-title" style="text-align:center;">Get in <span>Touch</span></h2>
-  <div class="contact-card glass-card">
-    <p class="contact-desc">
-      I'm open to new roles, collaborations, and interesting conversations about AI agents,
-      LLM systems, and distributed infrastructure. Feel free to reach out.
-    </p>
-    <div class="contact-links">
-      <a href="mailto:keshavrajpc@gmail.com" class="contact-link">
-        <i class="fas fa-envelope"></i> keshavrajpc@gmail.com
-      </a>
-      <a href="https://github.com/keshavraj77" target="_blank" class="contact-link">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/keshav-raj-107673222/" target="_blank" class="contact-link">
-        <i class="fab fa-linkedin"></i> LinkedIn
-      </a>
-      <a href="tel:+916204025447" class="contact-link">
-        <i class="fas fa-phone"></i> +91-6204025447
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>Designed &amp; built by <strong>Keshav Raj</strong> &nbsp;·&nbsp; 2025</p>
-</footer>
-
-<!-- ══ SCRIPTS ══ -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-
-<script>
-// ── LOADING SCREEN DISMISS ──
-window.addEventListener('load', () => {
-  // Animate progress bar, then fade out after 2s
-  setTimeout(() => {
-    const ls = document.getElementById('loading-screen');
-    if (ls) {
-      ls.classList.add('hidden');
-      setTimeout(() => { ls.style.display = 'none'; }, 650);
-    }
-    // Reveal hero content
-    if (typeof gsap !== 'undefined') {
-      gsap.to('.hero-content', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: 0.1 });
-    } else {
-      const hc = document.querySelector('.hero-content');
-      if (hc) { hc.style.opacity = '1'; hc.style.transform = 'none'; }
-    }
-  }, 2000);
-});
-
-// ── PROFILE PHOTO CURSOR-TRACKING 3D TILT ──
-// Both hero photo and floating avatar tilt toward cursor from anywhere on page
-const heroProfileEl = document.getElementById('hero-profile');
-const floatingAvatarEl = document.getElementById('floating-avatar');
-
-function applyTilt(el, cx, cy, maxDeg, strength) {
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  const nx = (cx - (r.left + r.width / 2)) / (window.innerWidth / 2);
-  const ny = (cy - (r.top + r.height / 2)) / (window.innerHeight / 2);
-  const ry = Math.max(-maxDeg, Math.min(maxDeg, nx * maxDeg * strength));
-  const rx = Math.max(-maxDeg, Math.min(maxDeg, -ny * maxDeg * strength));
-  el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.06,1.06,1.06)`;
-}
-
-function resetTilt(el) {
-  if (el) el.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
-}
-
-document.addEventListener('mousemove', (e) => {
-  applyTilt(heroProfileEl, e.clientX, e.clientY, 25, 1.3);
-  applyTilt(floatingAvatarEl, e.clientX, e.clientY, 20, 1.1);
-});
-document.addEventListener('mouseleave', () => {
-  resetTilt(heroProfileEl);
-  resetTilt(floatingAvatarEl);
-});
-
-// ── FLOATING AVATAR: show when hero scrolls out, click to scroll back up ──
-const heroSectionEl = document.getElementById('hero');
-new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    floatingAvatarEl.classList.toggle('visible', !e.isIntersecting);
-  });
-}, { threshold: 0.15 }).observe(heroSectionEl);
-
-floatingAvatarEl.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-// ── SKILLS DATA ──
-const skills = [
-  { name:'Python', cat:'languages' }, { name:'Go', cat:'languages' },
-  { name:'JavaScript', cat:'languages' }, { name:'TypeScript', cat:'languages' },
-  { name:'SQL', cat:'languages' }, { name:'Java', cat:'languages' },
-  { name:'C++', cat:'languages' }, { name:'PHP', cat:'languages' },
-  { name:'LangGraph', cat:'ai' }, { name:'LangChain', cat:'ai' },
-  { name:'A2A Protocol', cat:'ai' }, { name:'MCP', cat:'ai' },
-  { name:'RAG', cat:'ai' }, { name:'Prompt Engineering', cat:'ai' },
-  { name:'OpenAI GPT', cat:'ai' }, { name:'Anthropic Claude', cat:'ai' },
-  { name:'Google Gemini', cat:'ai' }, { name:'Agent Orchestration', cat:'ai' },
-  { name:'AWS Bedrock', cat:'ai' }, { name:'Groq / Cerebras', cat:'ai' },
-  { name:'watsonx.ai', cat:'ai' }, { name:'Tool Calling', cat:'ai' },
-  { name:'Human-in-the-Loop', cat:'ai' }, { name:'Multi-Agent Collaboration', cat:'ai' },
-  { name:'AI Gateway / LLM Proxy', cat:'ai' },
-  { name:'FastAPI', cat:'backend' }, { name:'Gin (Go)', cat:'backend' },
-  { name:'asyncio', cat:'backend' }, { name:'Redis Streams', cat:'backend' },
-  { name:'Kafka', cat:'backend' }, { name:'REST', cat:'backend' },
-  { name:'JSON-RPC 2.0', cat:'backend' }, { name:'SSE', cat:'backend' },
-  { name:'WebSockets', cat:'backend' }, { name:'JWT', cat:'backend' },
-  { name:'OpenAPI', cat:'backend' },
-  { name:'nginx / Reverse Proxy', cat:'backend' }, { name:'JMeter Load Testing', cat:'backend' },
-  { name:'OpenTelemetry', cat:'backend' }, { name:'Langfuse', cat:'backend' },
-  { name:'PostgreSQL', cat:'databases' }, { name:'MongoDB', cat:'databases' },
-  { name:'MySQL', cat:'databases' }, { name:'Redis', cat:'databases' },
-  { name:'asyncpg', cat:'databases' }, { name:'psycopg2', cat:'databases' },
-  { name:'Docker', cat:'cloud' }, { name:'Kubernetes', cat:'cloud' },
-  { name:'IBM Cloud', cat:'cloud' }, { name:'AWS', cat:'cloud' },
-  { name:'MinIO', cat:'cloud' }, { name:'GitHub Actions', cat:'cloud' },
-  { name:'Multi-stage Builds', cat:'cloud' },
-  { name:'PyQt6', cat:'frontend' }, { name:'React', cat:'frontend' },
-  { name:'Node.js', cat:'frontend' }, { name:'Flask', cat:'frontend' },
-  { name:'HTML / CSS', cat:'frontend' }, { name:'ngrok', cat:'frontend' },
-];
-
-function renderSkills(cat) {
-  const container = document.getElementById('skill-chips');
-  container.innerHTML = '';
-  const filtered = cat === 'all' ? skills : skills.filter(s => s.cat === cat);
-  filtered.forEach((s, i) => {
-    const chip = document.createElement('div');
-    chip.className = 'skill-chip';
-    chip.textContent = s.name;
-    chip.style.animationDelay = `${i * 0.03}s`;
-    container.appendChild(chip);
-  });
-}
-renderSkills('all');
-
-document.querySelectorAll('.skill-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    renderSkills(tab.dataset.cat);
-  });
-});
-
-// ── TYPEWRITER ──
-const roles = [
-  'Software Engineer @ IBM',
-  'AI Agent Platform Builder',
-  'LangGraph Orchestration Expert',
-  'A2A Protocol Implementer',
-  'Open Source Builder',
-];
-let rIdx = 0, cIdx = 0, deleting = false;
-function type() {
-  const el = document.getElementById('typewriter-text');
-  const cur = roles[rIdx];
-  if (deleting) { el.textContent = cur.substring(0, --cIdx); }
-  else { el.textContent = cur.substring(0, ++cIdx); }
-  if (!deleting && cIdx === cur.length) { setTimeout(() => deleting = true, 2200); }
-  else if (deleting && cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; }
-  setTimeout(type, deleting ? 45 : 95);
-}
-type();
-
-// ── NEURAL DATA FLOW ──
-(function() {
-  const cvs = document.getElementById('bg-canvas');
-  const ctx = cvs.getContext('2d');
-  let W, H;
-  let mx = -9999, my = -9999;
-  let lastW = 0;
-
-  // skill keywords drifting as named stars (same set as the Twitter banner)
-  const SKILLS = [
-    ['Multi-Agent Systems', '#56c7fa', 3.5],
-    ['Agent Skills',        '#fad03c', 3],
-    ['A2A Protocol',        '#969efa', 3],
-    ['MCP',                 '#48dcc8', 3],
-    ['LangGraph',           '#fad03c', 2.5],
-    ['Tool Use',            '#969efa', 2.5],
-    ['RAG · Re-ranking',    '#56c7fa', 2.5],
-    ['Evals · LLM-as-Judge','#fad03c', 2.5],
-    ['Memory Architecture', '#969efa', 2.5],
-    ['Context Engineering', '#48dcc8', 3],
-    ['ReAct Loop',          '#56c7fa', 2.5],
-    ['Checkpoint & Resume', '#48dcc8', 2.5],
-    ['Human-in-the-Loop',   '#fad03c', 2.5],
-    ['Observability',       '#969efa', 2.5],
-    ['Kubernetes',          '#56c7fa', 3.5],
-    ['PostgreSQL',          '#48dcc8', 3],
-    ['Kafka',               '#fad03c', 3],
-    ['Redis Streams',       '#56c7fa', 2.5],
-    ['WebSockets',          '#969efa', 2.5],
-    ['Data Isolation',      '#48dcc8', 2.5],
-    ['Distributed Systems', '#48dcc8', 3],
-    ['AI Gateway · LLM Proxy', '#56c7fa', 3],
-    ['nginx · Reverse Proxy', '#969efa', 2.5],
-    ['Production Debugging','#fad03c', 3],
-    ['Automation Agents',   '#fad03c', 3],
-    ['Go',                  '#56c7fa', 2],
-    ['Python',              '#969efa', 2],
-  ];
-
-  const dust = [];      // tiny twinkling background stars
-  const stars = [];     // keyword stars
-  const shooting = [];  // occasional shooting stars
-  let numDust = 160;
-
-  // keep-out zone around the hero text/buttons — keyword stars never enter it
-  let excl = null;
-  function computeExclusion() {
-    const hero = document.getElementById('hero');
-    const content = document.querySelector('.hero-content');
-    // on phones the text fills the hero — no free space to fence off, stars stay subtle instead
-    if (!hero || !content || W < 600) { excl = null; return; }
-    const hr = hero.getBoundingClientRect();
-    const cr = content.getBoundingClientRect();
-    const pad = 36;
-    excl = {
-      x1: cr.left - hr.left - pad,
-      y1: cr.top - hr.top - pad,
-      x2: cr.right - hr.left + pad,
-      y2: cr.bottom - hr.top + pad
-    };
-    // stretch the zone down over the scroll indicator so labels don't brush it
-    const si = document.querySelector('.scroll-indicator');
-    if (si) {
-      const sr = si.getBoundingClientRect();
-      if (sr.height && sr.left - hr.left > excl.x1 && sr.right - hr.left < excl.x2) {
-        excl.y2 = Math.max(excl.y2, sr.bottom - hr.top + 20);
-      }
-    }
-  }
-  function inExcl(x, y, m) {
-    m = m || 0;
-    return excl && x > excl.x1 - m && x < excl.x2 + m && y > excl.y1 - m && y < excl.y2 + m;
-  }
-  function labelFont() {
-    return (W < 600 ? 11 : 14) + 'px "SF Mono", Menlo, Consolas, monospace';
-  }
-
-  // rocket that tours the stars, lighting up one edge at a time
-  const rocket = { x: 0, y: 0, angle: 0, order: [], idx: 0, fading: [], paused: false, fadeStart: 0, trail: [] };
-
-  function startTour(tNow) {
-    rocket.fading.length = 0;
-    rocket.trail.length = 0;
-    rocket.paused = false;
-    // nearest-neighbour chain so the path looks deliberate
-    const left = stars.map((_, i) => i);
-    const order = [left.splice(Math.floor(Math.random()*left.length), 1)[0]];
-    while (left.length) {
-      const cur = stars[order[order.length-1]];
-      let bi = 0, bd = Infinity;
-      left.forEach((si, k) => {
-        const d = Math.hypot(stars[si].x - cur.x, stars[si].y - cur.y);
-        if (d < bd) { bd = d; bi = k; }
-      });
-      order.push(left.splice(bi, 1)[0]);
-    }
-    rocket.order = order;
-    rocket.idx = 1;
-    rocket.x = stars[order[0]].x;
-    rocket.y = stars[order[0]].y;
-  }
-
-  // push apart any two stars whose label boxes overlap
-  function separateStars() {
-    for (let i = 0; i < stars.length; i++) {
-      for (let j = i + 1; j < stars.length; j++) {
-        const a = stars[i], b = stars[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const ox = (a.hw + b.hw) - Math.abs(dx);   // label half-widths
-        const oy = (W < 600 ? 44 : 58) - Math.abs(dy);  // star flare + label height
-        if (ox > 0 && oy > 0) {
-          if (ox < oy) {
-            const push = Math.min(ox / 2 + 0.5, 3), dir = dx >= 0 ? 1 : -1;
-            a.x -= dir * push; b.x += dir * push;
-            a.vx = -Math.abs(a.vx || 0.1) * dir; b.vx = Math.abs(b.vx || 0.1) * dir;
-          } else {
-            const push = Math.min(oy / 2 + 0.5, 3), dir = dy >= 0 ? 1 : -1;
-            a.y -= dir * push; b.y += dir * push;
-            a.vy = -Math.abs(a.vy || 0.1) * dir; b.vy = Math.abs(b.vy || 0.1) * dir;
-          }
-          [a, b].forEach(s => {
-            s.x = Math.min(Math.max(s.x, s.hw), W - s.hw);
-            s.y = Math.min(Math.max(s.y, 26), H - 40);
-            if (inExcl(s.x, s.y, 14)) {
-              const dl = s.x - excl.x1, dr = excl.x2 - s.x, dt = s.y - excl.y1, db = excl.y2 - s.y;
-              const m = Math.min(dl, dr, dt, db);
-              if (m === dl) s.x = excl.x1 - 15; else if (m === dr) s.x = excl.x2 + 15;
-              else if (m === dt) s.y = excl.y1 - 15; else s.y = excl.y2 + 15;
-            }
-          });
-        }
-      }
-    }
-  }
-
-  function initField() {
-    dust.length = 0;
-    stars.length = 0;
-    shooting.length = 0;
-    computeExclusion();
-    for (let i = 0; i < numDust; i++) {
-      dust.push({
-        x: Math.random()*W, y: Math.random()*H,
-        r: 0.4 + Math.random()*1.1,
-        base: 0.15 + Math.random()*0.55,
-        tw: 0.5 + Math.random()*2,      // twinkle speed
-        ph: Math.random()*Math.PI*2     // twinkle phase
-      });
-    }
-    const showLabels = true;
-    const count = W < 600 ? 8 : SKILLS.length;
-    for (let i = 0; i < count; i++) {
-      const [label, color, r] = SKILLS[i];
-      // spawn only in free space, outside the text zone
-      let x, y, tries = 0;
-      do {
-        x = 20 + Math.random()*(W - 40);
-        y = 20 + Math.random()*(H - 40);
-        tries++;
-      } while (inExcl(x, y, 24) && tries < 80);
-      stars.push({
-        label, color, r, showLabels, x, y,
-        vx: (Math.random()-0.5)*0.25,
-        vy: (Math.random()-0.5)*0.25,
-        ph: Math.random()*Math.PI*2
-      });
-    }
-    // half label width per star, so labels never poke past the canvas edges
-    ctx.font = labelFont();
-    stars.forEach(s => {
-      s.hw = s.showLabels ? ctx.measureText(s.label).width / 2 + 10 : 12;
-      s.x = Math.min(Math.max(s.x, s.hw), W - s.hw);
-      s.y = Math.min(Math.max(s.y, 26), H - 40);
-    });
-    // relax initial layout so no two labels start overlapped
-    for (let k = 0; k < 60; k++) separateStars();
-    if (stars.length > 1) startTour(0);
-  }
-
-  function resize() {
-    // canvas fills #hero, which is narrower than the window — use its real box
-    W = cvs.clientWidth || window.innerWidth;
-    H = cvs.clientHeight || window.innerHeight;
-
-    // Scale for high DPI displays cleanly without screwing up coordinate systems
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cvs.width = W * dpr;
-    cvs.height = H * dpr;
-    cvs.style.width = '100%';
-    cvs.style.height = '100%';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    computeExclusion();
-    if (Math.abs(lastW - W) > 50) {
-      lastW = W;
-      numDust = W < 600 ? 60 : (W < 1024 ? 100 : 160);
-      initField();
-    }
-  }
-  // hero content animates in after load; recapture its final position
-  window.addEventListener('load', () => setTimeout(computeExclusion, 1500));
-
-  window.addEventListener('resize', resize);
-  resize();
-  window.addEventListener('mousemove', e => {
-    const r = cvs.getBoundingClientRect();
-    mx = e.clientX - r.left; my = e.clientY - r.top;
-  });
-  window.addEventListener('mouseleave', () => { mx = -9999; my = -9999; });
-
-  function draw(now) {
-    const t = (now || 0) / 1000;
-
-    // deep space gradient
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#0c0e22');
-    bg.addColorStop(1, '#040409');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    // twinkling dust
-    dust.forEach(s => {
-      const a = s.base * (0.6 + 0.4 * Math.sin(t * s.tw + s.ph));
-      ctx.fillStyle = `rgba(220,228,255,${a})`;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
-    });
-
-    // occasional shooting star
-    if (Math.random() < 0.004 && shooting.length < 2) {
-      const fromLeft = Math.random() < 0.5;
-      shooting.push({
-        x: fromLeft ? -20 : Math.random()*W, y: Math.random()*H*0.4,
-        vx: 7 + Math.random()*5, vy: 2 + Math.random()*2,
-        life: 1
-      });
-    }
-    for (let i = shooting.length-1; i >= 0; i--) {
-      const s = shooting[i];
-      s.x += s.vx; s.y += s.vy; s.life -= 0.012;
-      if (s.life <= 0 || s.x > W+40 || s.y > H+40) { shooting.splice(i,1); continue; }
-      const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx*10, s.y - s.vy*10);
-      grad.addColorStop(0, `rgba(235,243,255,${0.9*s.life})`);
-      grad.addColorStop(1, 'rgba(235,243,255,0)');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(s.x, s.y);
-      ctx.lineTo(s.x - s.vx*10, s.y - s.vy*10);
-      ctx.stroke();
-    }
-
-    // constellation lines to mouse (orchestration hub feel, kept from old animation)
-    ctx.lineWidth = 1;
-    stars.forEach(s => {
-      const dmouse = Math.hypot(mx - s.x, my - s.y);
-      if (dmouse < 220) {
-        ctx.strokeStyle = `rgba(86,199,250,${(1 - dmouse/220) * 0.5})`;
-        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(mx, my); ctx.stroke();
-      }
-    });
-
-    // one edge highlighted at a time: just-completed legs glow, then fade away
-    ctx.lineWidth = 1.4;
-    for (let i = rocket.fading.length - 1; i >= 0; i--) {
-      const e = rocket.fading[i];
-      const age = t - e.born;
-      if (age > 2.2) { rocket.fading.splice(i, 1); continue; }
-      const a = 0.6 * (1 - age / 2.2);
-      const s1 = stars[e.a], s2 = stars[e.b];
-      const hex = Math.round(a*255).toString(16).padStart(2,'0');
-      const grad = ctx.createLinearGradient(s1.x, s1.y, s2.x, s2.y);
-      grad.addColorStop(0, s1.color + hex);
-      grad.addColorStop(1, s2.color + hex);
-      ctx.strokeStyle = grad;
-      ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.stroke();
-    }
-    // the leg being flown right now, drawn up to the rocket's nose
-    if (!rocket.paused && rocket.idx < rocket.order.length && stars.length > 1) {
-      const s1 = stars[rocket.order[rocket.idx - 1]];
-      ctx.strokeStyle = 'rgba(170,205,255,0.7)';
-      ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(rocket.x, rocket.y); ctx.stroke();
-    }
-
-    // keyword stars
-    ctx.font = labelFont();
-    ctx.textAlign = 'center';
-    stars.forEach(s => {
-      const nx = s.x + s.vx, ny = s.y + s.vy;
-      // bounce early enough that star flares and labels stay fully on-canvas
-      if (nx < s.hw || nx > W - s.hw) s.vx *= -1;
-      if (ny < 26 || ny > H - 40) s.vy *= -1;
-      // bounce off the hero text zone instead of drifting over it
-      if (inExcl(nx, ny, 14)) {
-        if (!inExcl(s.x, ny, 14)) s.vx *= -1;
-        else if (!inExcl(nx, s.y, 14)) s.vy *= -1;
-        else { s.vx *= -1; s.vy *= -1; }
-      }
-      s.x += s.vx; s.y += s.vy;
-
-      const glow = 0.7 + 0.3 * Math.sin(t * 1.3 + s.ph);
-      const near = mx !== -9999 && Math.hypot(mx - s.x, my - s.y) < 220;
-
-      // 4-point flare
-      const L = s.r * (near ? 4.2 : 3) * glow;
-      ctx.strokeStyle = s.color + '99';
-      ctx.beginPath();
-      ctx.moveTo(s.x - L, s.y); ctx.lineTo(s.x + L, s.y);
-      ctx.moveTo(s.x, s.y - L); ctx.lineTo(s.x, s.y + L);
-      ctx.stroke();
-
-      ctx.shadowBlur = near ? 18 : 10;
-      ctx.shadowColor = s.color;
-      ctx.fillStyle = s.color;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * glow, 0, Math.PI*2); ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = '#f4f8ff';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 0.45, 0, Math.PI*2); ctx.fill();
-
-      if (s.showLabels) {
-        ctx.fillStyle = near ? 'rgba(226,234,250,0.95)' : (W < 600 ? 'rgba(196,206,228,0.38)' : 'rgba(196,206,228,0.55)');
-        ctx.fillText(s.label, s.x, s.y + s.r + 16);
-      }
-    });
-
-    // nudge apart any stars that drifted into each other
-    separateStars();
-
-    // ── rocket touring the stars ──
-    if (stars.length > 1) {
-      if (rocket.paused) {
-        if (t - rocket.fadeStart > 3.5) startTour(t);
-      } else {
-        const target = stars[rocket.order[rocket.idx]];
-        const dx = target.x - rocket.x, dy = target.y - rocket.y;
-        const dist = Math.hypot(dx, dy);
-        rocket.angle = Math.atan2(dy, dx);
-        const step = Math.min(3.4, dist);
-        rocket.x += (dx / (dist || 1)) * step;
-        rocket.y += (dy / (dist || 1)) * step;
-        rocket.trail.push({ x: rocket.x, y: rocket.y, life: 1 });
-        if (dist < 6) {
-          rocket.fading.push({ a: rocket.order[rocket.idx - 1], b: rocket.order[rocket.idx], born: t });
-          rocket.idx++;
-          if (rocket.idx >= rocket.order.length) { rocket.paused = true; rocket.fadeStart = t; }
-        }
-      }
-
-      // exhaust trail
-      for (let i = rocket.trail.length - 1; i >= 0; i--) {
-        const p = rocket.trail[i];
-        p.life -= 0.02;
-        if (p.life <= 0) { rocket.trail.splice(i, 1); continue; }
-        ctx.fillStyle = `rgba(251,146,60,${0.35 * p.life})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * p.life, 0, Math.PI*2); ctx.fill();
-      }
-
-      if (!rocket.paused) {
-        ctx.save();
-        ctx.translate(rocket.x, rocket.y);
-        ctx.rotate(rocket.angle + Math.PI / 4);  // 🚀 glyph points north-east by default
-        ctx.font = '20px serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('🚀', 0, 0);
-        ctx.restore();
-      }
-    }
-
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-
-window.addEventListener('resize', () => {
-  // handled inside the IIFE above
-});
-
-
-// ── GSAP SCROLL ANIMATIONS ──
-gsap.registerPlugin(ScrollTrigger);
-
-gsap.utils.toArray('.fade-up').forEach((el, i) => {
-  gsap.fromTo(el, { opacity:0, y:40 }, {
-    opacity:1, y:0, duration:0.7, delay: (i % 2) * 0.1,
-    scrollTrigger: { trigger: el, start: 'top 88%' }
-  });
-});
-
-gsap.fromTo('.about-card', { opacity:0, x:-40 }, {
-  opacity:1, x:0, duration:0.8,
-  scrollTrigger: { trigger:'#about', start:'top 80%' }
-});
-gsap.fromTo('.stats-grid', { opacity:0, x:40 }, {
-  opacity:1, x:0, duration:0.8,
-  scrollTrigger: { trigger:'#about', start:'top 80%' }
-});
-gsap.fromTo('.exp-header-row', { opacity:0, y:30 }, {
-  opacity:1, y:0, duration:0.6,
-  scrollTrigger: { trigger:'#experience', start:'top 85%' }
-});
-
-// ── ANIMATED COUNTERS ──
-function animateCounter(el, target, decimal, suffix) {
-  let start = 0;
-  const duration = 1800;
-  const step = timestamp => {
-    if (!start) start = timestamp;
-    const progress = Math.min((timestamp - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const val = decimal ? (eased * target).toFixed(2) : Math.floor(eased * target);
-    el.textContent = suffix ? val + suffix : val;
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-const statObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.querySelectorAll('.stat-number[data-target]').forEach(el => {
-        animateCounter(el, parseFloat(el.dataset.target), el.hasAttribute('data-decimal'), el.dataset.suffix);
-      });
-      entry.target.querySelectorAll('[data-target][data-suffix]').forEach(el => {
-        if (!el.classList.contains('stat-number')) return;
-      });
-      // Handle the M+ card manually
-      const mCard = entry.target.querySelector('.stat-number[data-suffix]');
-      if (mCard && !mCard.dataset.target) {
-        let n = 0; const iv = setInterval(() => {
-          n++;
-          mCard.textContent = n + 'M+';
-          if (n >= 10) clearInterval(iv);
-        }, 120);
-      }
-      statObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.3 });
-document.querySelectorAll('.stats-grid').forEach(el => statObserver.observe(el));
-
-// ── VANILLA TILT ──
-VanillaTilt.init(document.querySelectorAll('[data-tilt]'), {
-  max: 10, speed: 400, glare: false, 'max-glare': 0.1,
-});
-
-// ── ACTIVE NAV HIGHLIGHT ──
-const sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 150) current = s.id; });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--text)' : '';
-  });
-});
-
-// ── HAMBURGER MENU ──
-const hamburger = document.getElementById('hamburger');
-const navDrawer = document.getElementById('nav-drawer');
-const drawerClose = document.getElementById('drawer-close');
-
-function openDrawer() {
-  navDrawer.classList.add('open');
-  hamburger.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeDrawer() {
-  navDrawer.classList.remove('open');
-  hamburger.classList.remove('open');
-  document.body.style.overflow = '';
-}
-hamburger.addEventListener('click', openDrawer);
-drawerClose.addEventListener('click', closeDrawer);
-document.querySelectorAll('.drawer-link').forEach(a => {
-  a.addEventListener('click', closeDrawer);
-});
-
-// ── MOBILE TAP-TO-FLIP ──
-if (window.matchMedia('(max-width: 768px)').matches) {
-  document.querySelectorAll('.flip-container').forEach(container => {
-    container.addEventListener('click', () => {
-      container.classList.toggle('tapped');
-    });
-  });
-}
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/main.js?v=41" defer></script>
 </body>
 </html>
