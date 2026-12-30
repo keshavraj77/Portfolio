@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#652a10"/><stop offset="1" stop-color="#1a120f"/></radialGradient>
+    <linearGradient id="side"><stop stop-color="#71351c"/><stop offset=".48" stop-color="#cf5321"/><stop offset=".51" stop-color="#693416"/><stop offset="1" stop-color="#331c11"/></linearGradient>
+    <linearGradient id="lid" x2=".8" y2="1"><stop stop-color="#ffad58"/><stop offset=".6" stop-color="#ff621d"/><stop offset="1" stop-color="#f23b06"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#2a160e"/><stop offset="1" stop-color="#743116"/></linearGradient>
+    <pattern id="grid" width="96" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 24 48 0l48 24-48 24Z" stroke="#f4985d" opacity=".18"/>
+      <path d="M0 24h2M48 0v2" stroke="#fbaa6b" stroke-width="3"/>
+    </pattern>
+    <pattern id="pins" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M4 0h1m7 4h1" stroke="#ffb479" stroke-width="2"/></pattern>
+    <path id="top" d="M163 110q-12 6 0 12l123 62q14 7 28 0l123-62q12-6 0-12L314 48q-14-7-28 0Z"/>
+    <path id="wall" d="M157 116v14q0 3 6 6l123 62q14 7 28 0l123-62q6-3 6-6v-14"/>
+    <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+    <g id="slice">
+      <use href="#wall" fill="url(#side)" stroke="#f48840" stroke-width="1.3"/>
+      <use href="#top" fill="url(#glass)" stroke="#ffa763" stroke-width="2"/>
+      <use href="#top" fill="url(#pins)" opacity=".55"/>
+      <path d="m213 151 79 39q8 4 16 0l96-48" stroke="#ff6f22" stroke-width="9" filter="url(#blur)"/>
+      <path d="m183 139 25 12m3 2 5 2" stroke="#ffbc77" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h600v360H0z"/>
+  <g stroke="#ff853a" stroke-width="1.6">
+    <path d="m-4 218 81-40q9-5 18 0l86 43m414 12-87-44q-7-3-14 0l-99 50M51 76l115 57m289-9 110-55M74 334l120-60m202-6 136 68"/>
+    <g fill="#ff9b55" stroke-width="6" stroke-opacity=".3">
+      <circle cx="55" cy="78" r="4"/><circle cx="565" cy="69" r="4"/><circle cx="493" cy="190" r="4"/><circle cx="97" cy="323" r="4"/><circle cx="496" cy="318" r="4"/><circle cx="98" cy="180" r="4"/>
+    </g>
+  </g>
+  <use href="#slice" y="116"/>
+  <use href="#slice" y="58"/>
+  <use href="#top" y="23" fill="#ff5713" filter="url(#blur)"/>
+  <use href="#wall" fill="url(#side)" stroke="#ffb463" stroke-width="1.8"/>
+  <use href="#top" fill="url(#lid)" stroke="#ffce8e" stroke-width="2.5"/>
+  <use href="#top" fill="url(#pins)" opacity=".4"/>
+  <g transform="translate(300 116) matrix(1 .5 -1 .5 0 0)" stroke="#fff4d7" stroke-width="5">
+    <path d="M0-43V43M-43 0H43M-30-30l60 60M-30 30l60-60"/>
+    <circle r="18" fill="#ff772a"/>
+    <circle r="6" stroke="none" fill="#ffeedc"/>
+  </g>
+</svg>

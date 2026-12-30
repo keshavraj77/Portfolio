@@ -1,0 +1,152 @@
+/* Interactive answers */
+#ui-demo {
+  --aqua:#66dfcc;
+  --violet:#be9bff;
+  --gold:#f3cd62;
+  --blue:#74adff;
+  --tint:color-mix(in srgb,var(--orange) 12%,var(--bg));
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+[data-theme=light] #ui-demo { --orange:#a63800; --aqua:#00786b; --violet:#7941c2; --gold:#956400; --blue:#2366b0 }
+#ui-demo [hidden] { display:none }
+#ui-demo :focus-visible { outline-offset:2px }
+.reply-choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) auto; margin:12px 0 0 }
+#more-answers { font-size:11px; letter-spacing:1px }
+#more-answers[aria-expanded=true] { border-color:var(--orange); color:var(--orange) }
+#extra-answers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:8px 0 0 }
+#ui-question { margin:20px 0 14px; text-wrap:pretty }
+.reply-row,.switch-view,.plot-days,.plot-series,.trip-trains,.map-names,.mini-bio { display:flex; align-items:center }
+.reply-row { justify-content:space-between; gap:8px; margin-bottom:16px; flex-wrap:wrap }
+#price-toggle,#ui-demo .reply-note { color:var(--muted); font-size:13px }
+#price-toggle { text-decoration:underline; text-decoration-color:var(--subtle); text-underline-offset:4px; padding-block:6px }
+#price-toggle:hover,#price-toggle[aria-pressed=true] { color:var(--orange) }
+#stock-warning { background:var(--tint); padding:16px; border-radius:10px }
+#stock-warning strong { color:var(--orange); font-weight:560 }
+#stock-warning p { margin-top:6px; font-size:14px }
+#ui-demo .reply-note { margin-top:12px }
+.switch-view { padding:3px; border-radius:9px; gap:2px; background:var(--raised) }
+.switch-view button { font-weight:520; font-size:13px; line-height:1.4; padding:7px 16px; border-radius:6px; color:var(--muted) }
+.switch-view button[aria-pressed=true] { background:var(--panel); color:var(--orange); box-shadow:0 0 0 1px var(--outline) }
+.switch-view button:hover,.plot-days button:hover,.answer-bio summary:hover { color:var(--orange) }
+
+/* The grid, curves, day selector and legend share one horizontal scale. */
+#stock-plot { --gutter:40px; --edge:20px }
+.plot-body { height:clamp(128px,20vw,150px); position:relative; margin:24px calc(var(--edge) - 5px) 0 calc(var(--gutter) - 5px) }
+.plot-grid,#stock-lines,#stock-lines svg { position:absolute; inset:0; width:100%; height:100% }
+.plot-grid,#stock-lines svg { left:5px; width:calc(100% - 10px) }
+.plot-grid { display:flex; flex-direction:column; justify-content:space-between; pointer-events:none }
+.plot-grid span { height:0; display:flex; align-items:center; color:var(--subtle); margin-left:calc(-1 * var(--gutter)); font:500 11px/1 var(--mono) }
+.plot-grid span::after { content:""; position:absolute; width:100%; left:0; border-top:1px dashed var(--line) }
+.plot-grid span:nth-child(3)::after { border-top:1px solid var(--outline) }
+#stock-lines { cursor:crosshair; touch-action:pan-y pinch-zoom }
+#stock-lines svg { overflow:visible }
+#stock-lines polyline { fill:none; stroke:var(--series); stroke-width:2.3; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round }
+#stock-lines .dim { opacity:.13 }
+#stock-lines [data-series] { transition:opacity .15s }
+[data-series="0"] { --series:var(--aqua) }
+[data-series="1"] { --series:var(--orange) }
+[data-series="2"] { --series:var(--violet) }
+[data-series="3"] { --series:var(--gold) }
+[data-series="4"] { --series:var(--blue) }
+.plot-guide,.reading { position:absolute; left:calc(5px + (100% - 10px) * var(--day)); pointer-events:none }
+.plot-guide { height:100%; width:1px; background:var(--subtle); opacity:.65 }
+.reading { background:var(--series); border:1.5px solid var(--bg); width:10px; height:10px; border-radius:50%; transform:translate(-50%,-50%) }
+.plot-days { margin:8px calc(var(--edge) - 20px) 8px calc(var(--gutter) - 20px); justify-content:space-between }
+.plot-days button { width:40px; padding:8px 0; font:500 12px/1.3 var(--mono); border-radius:6px; color:var(--muted) }
+.plot-days button[aria-pressed=true] { color:var(--orange); background:var(--tint) }
+.plot-series { gap:7px }
+.plot-series button,.trip-trains button,.map-names button { flex:1; padding:9px 4px; border:1px solid var(--outline); border-radius:9px; line-height:1.45; font-size:13px }
+.plot-series button:hover,.plot-series button[aria-pressed=true] { border-color:var(--series); background:color-mix(in srgb,var(--series) 8%,var(--bg)) }
+.plot-series span,.plot-series strong,.trip-trains span { display:block }
+.plot-series span { font-size:12px; color:var(--muted) }
+.plot-series strong { color:var(--series); font-weight:580; font-size:15px }
+#stock-comparison table { width:100%; border-collapse:collapse; text-align:right; font-size:14px }
+#stock-comparison caption { text-align:left; font-weight:550; padding-bottom:6px }
+#stock-comparison th { font-weight:530 }
+#stock-comparison tr { border-bottom:1px solid var(--line) }
+#stock-comparison tr>:first-child { text-align:left }
+#stock-comparison td { padding-block:9px }
+#stock-comparison button { color:var(--muted); padding:8px 0; font-size:13px }
+#stock-comparison button:hover,#stock-comparison [aria-sort] button { color:var(--orange) }
+#stock-comparison button::after { content:" ↕" }
+#stock-comparison [aria-sort=ascending] button::after { content:" ↑" }
+#stock-comparison [aria-sort=descending] button::after { content:" ↓" }
+#stock-ranking { padding:18px; border-radius:10px; background:var(--raised) }
+#stock-ranking p { color:var(--text); font-size:16px }
+#stock-source { color:var(--orange) }
+
+/* Day trip planner */
+.trip-scene { position:relative; isolation:isolate; overflow:hidden; border-radius:12px; padding:16px 20px; background:#122b3c; color:#fff }
+.trip-scene svg { position:absolute; z-index:-1; right:0; top:0; height:100%; width:auto; mask-image:linear-gradient(to right,transparent,#000 40%) }
+.trip-scene span { color:#b2d6e4; font-size:13px }
+.trip-scene strong { display:block; font-weight:540; font-size:16px; line-height:1.4; letter-spacing:-.03em }
+#trip-money { font-size:26px }
+.trip-ranges { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin:18px 0 }
+.trip-ranges label { display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:500 }
+.trip-ranges span { color:var(--orange); font-weight:580 }
+.trip-ranges input { width:100%; height:24px; display:block; margin-top:5px; cursor:pointer; accent-color:var(--orange) }
+.trip-trains,.map-names { gap:8px; align-items:stretch }
+.trip-trains strong { font-weight:550 }
+.trip-trains span { font-size:12px; color:var(--muted) }
+.trip-trains button:hover,.map-names button:hover { border-color:var(--orange) }
+.trip-trains button[aria-pressed=true],.map-names button[aria-pressed=true] { border-color:var(--orange); background:var(--tint); color:var(--orange) }
+
+/* The landmark map is a self-contained schematic. */
+.city-map { height:clamp(165px,31vw,210px); border-radius:12px; overflow:hidden; position:relative; margin-bottom:12px; background:var(--raised) }
+.city-map svg { width:100%; height:100% }
+.river { position:absolute; left:57%; top:48%; transform:rotate(11deg) translate(-50%, -50%); font:italic 14px Georgia,serif; color:white; text-shadow:0 1px 3px #033753 }
+.map-pin { position:absolute; padding:0 0 3px; width:42px; height:44px; display:grid; place-items:center; transform:translate(-50%,-92%); font-weight:630; color:var(--text); isolation:isolate }
+.map-pin::before { content:""; position:absolute; width:29px; height:29px; background:var(--bg); border-radius:50% 50% 1px 50%; transform:rotate(45deg); z-index:-1; box-shadow:2px 3px 5px #0003 }
+.map-pin[aria-pressed=true] { color:#111 }
+.map-pin[aria-pressed=true]::before { background:var(--button); box-shadow:0 0 0 5px #ff793e30 }
+.map-pin:hover::before { outline:2px solid var(--orange) }
+.mini-bio { gap:20px }
+.mini-bio strong { font-size:22px; font-weight:560; letter-spacing:-.03em }
+.mini-bio span { display:block; font-size:13px; color:var(--orange) }
+.mini-bio p,.answer-bio p { margin-top:10px; font-size:14px }
+#expand-photo { display:block; width:30%; position:relative; flex-shrink:0; border-radius:12px; overflow:hidden; background:linear-gradient(125deg,#146560,#122731 80%) }
+#expand-photo img { width:100% }
+#expand-photo .icon { position:absolute; top:8px; right:8px; color:#fff; height:24px; width:24px; padding:3px; background:#0008; border-radius:50% }
+.mini-bio:has([aria-expanded=true]) { flex-direction:column; align-items:start }
+#expand-photo[aria-expanded=true] { width:min(100%,360px); margin:auto }
+#expand-photo[aria-expanded=true] .icon { transform:rotate(180deg) }
+.answer-bio { border-block:1px solid var(--line); margin-top:16px; padding-block:12px }
+.answer-bio summary { display:flex; justify-content:space-between; font-weight:530 }
+.answer-bio summary::after { content:"+"; color:var(--orange) }
+.answer-bio[open] summary::after { content:"−" }
+#ui-demo pre { max-height:245px; overflow:auto; background:var(--raised); border-radius:10px; padding:14px }
+@media (max-width:550px) {
+  #ui-demo .options { gap:5px }
+  #ui-demo .options button { padding:9px 2px; font-size:12px }
+  #ui-demo #more-answers { min-width:32px; font-size:10px }
+  #price-toggle { font-size:12px }
+  .switch-view { gap:0 }
+  .switch-view button { font-size:12px; padding:7px 10px }
+  #stock-plot { --gutter:30px }
+  .plot-grid span,.plot-days button { font-size:10px }
+  #stock-lines polyline { stroke-width:2 }
+  .plot-series,.trip-trains,.map-names { gap:4px }
+  .plot-series button { padding:7px 0; min-width:0 }
+  .plot-series span { font-size:11px }
+  .plot-series strong { font-size:12px }
+  #stock-comparison table,#stock-comparison button { font-size:12px }
+  .trip-scene { padding:14px; background:#122b3c }
+  .trip-scene svg { right:-30px; mask-image:linear-gradient(to right,transparent 20%,#000 65%) }
+  .trip-scene strong { font-size:14px; text-shadow:0 1px 4px #122b3c }
+  .trip-ranges { grid-template-columns:1fr; gap:10px; margin:14px 0 }
+  .trip-trains span { font-size:11px; text-wrap:balance }
+  .trip-trains button,.map-names button { font-size:12px; text-wrap:balance }
+  .mini-bio { align-items:start; gap:12px }
+  .mini-bio strong { font-size:19px }
+  .mini-bio span { font-size:12px }
+  .mini-bio p { font-size:13px }
+}
+@media (max-width:385px) {
+  .reply-choices { grid-template-columns:1fr 1.2fr .76fr 1.04fr auto }
+  .reply-row { flex-direction:column; gap:6px; align-items:start }
+  .switch-view { width:100% }
+  .switch-view button { flex:auto }
+  .trip-scene svg { right:-48px }
+  #stock-comparison table,#stock-comparison button,.plot-series strong { font-size:11px }
+}

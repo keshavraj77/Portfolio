@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#5637ac"/><stop offset=".65" stop-color="#25174b"/><stop offset="1" stop-color="#151121"/></radialGradient>
+    <linearGradient id="solid" x2=".6" y2="1"><stop stop-color="#c9aafa"/><stop offset=".5" stop-color="#9a6afa"/><stop offset="1" stop-color="#5331ab"/></linearGradient>
+    <linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#ddceff"/><stop offset=".57" stop-color="#9960fb"/><stop offset="1" stop-color="#6445a3"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#c1acfb" opacity=".29"/></pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <g id="wire" stroke-width="2">
+      <path d="M0 182h600M0 159h157q18 0 18-18v-36q0-21 21-21h214q18 0 18 18v39q0 18 18 18h154M0 204h88q20 0 20 20v31q0 18 18 18h345q20 0 20-20v-30q0-19 19-19h90M300 0v360M277 0v21q0 21-21 21h-50q-10 0-10 10v32m127 276v-20q0-20 20-20h46q16 0 16-16v-31"/>
+    </g>
+    <g id="node" stroke="url(#edge)">
+      <rect x="-36" y="-32" width="72" height="72" rx="21" fill="#301e59"/>
+      <rect x="-36" y="-36" width="72" height="72" rx="21" fill="#231842" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v360H0z"/>
+  <path fill="url(#dots)" d="M0 0h600v360H0z"/>
+  <use href="#wire" stroke="#9765ff" opacity=".48"/>
+  <path d="M0 182h600M205 84h225M300 0v360M120 273h390" stroke="#c099ff" filter="url(#blur)" stroke-width="5"/>
+  <path d="M0 182h600M205 84h211M300 0v360M120 273h370" stroke="#b28cff" stroke-width="2.4" stroke-dasharray="1 8"/>
+  <g fill="#f0dfff" stroke="#bc8aff" stroke-width="12" stroke-opacity=".22">
+    <circle cx="175" cy="125" r="4"/><circle cx="300" cy="47" r="4"/><circle cx="300" cy="299" r="4"/><circle cx="492" cy="231" r="4"/><circle cx="78" cy="182" r="4"/><circle cx="513" cy="182" r="4"/>
+  </g>
+  <use href="#node" x="126" y="84"/><use href="#node" x="474" y="84"/>
+  <use href="#node" x="126" y="273"/><use href="#node" x="474" y="273"/>
+  <g stroke="#d9c6ff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="126" cy="77" r="8"/><path d="M111 100q0-12 15-12t15 12"/>
+    <path d="m474 66-15 6v10q0 12 15 20 15-8 15-20V72Zm-7 18 5 5 9-11"/>
+    <path d="M111 258h30v30h-30zM111 268h30m-21 10h10"/>
+    <path d="m459 272 10 10 20-20"/>
+  </g>
+  <rect x="224" y="104" width="152" height="152" rx="45" fill="#af83ff" filter="url(#blur)"/>
+  <rect x="224" y="110" width="152" height="152" rx="45" fill="#5435ad" stroke="#ae88ff" stroke-width="2"/>
+  <rect x="224" y="100" width="152" height="152" rx="45" fill="url(#solid)" stroke="#e1d0ff" stroke-width="2.5"/>
+  <path d="M262 146q0-6 6-6h64q6 0 6 6v44q0 6-6 6h-31l-22 17v-17h-11q-6 0-6-6Z" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M282 168h.1m18 0h.1m18 0h.1" stroke="#fff" stroke-linecap="round" stroke-width="8"/>
+</svg>
